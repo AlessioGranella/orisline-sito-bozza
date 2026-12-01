@@ -71,12 +71,20 @@ def includi(testo: str, profondita: int = 0) -> str:
     return re.sub(r"<!--@include\s+(\S+?)\s*-->", sost, testo)
 
 
+def versione(rel: str) -> str:
+    """Impronta del file: cambia a ogni modifica e obbliga il browser a riscaricarlo."""
+    import hashlib
+    return hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:8]
+
+
 def main():
     for nome, attiva in PAGINE.items():
         html = includi((SRC / nome).read_text(encoding="utf-8"))
         html = html.replace('data-nav="' + attiva + '"', 'data-nav="' + attiva + '" aria-current="page"')
         html = re.sub(r'<i data-ic="([a-z]+)"( data-cls="([^"]*)")?></i>',
                       lambda m: icona(m.group(1), (" " + m.group(3)) if m.group(3) else ""), html)
+        for rel in ("assets/css/ds.css", "assets/css/sito.css", "assets/js/sito.js"):
+            html = html.replace(f'"{rel}"', f'"{rel}?v={versione(rel)}"')
         (ROOT / nome).write_text(html, encoding="utf-8")
         print("✓", nome, f"{len(html)//1024} KB")
 
