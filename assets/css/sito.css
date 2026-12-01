@@ -948,3 +948,10 @@ h1 { text-wrap: balance; }
 .ol-fascia--notte :is(.ui, .uim) p.ui__sub { color: #6B7686; }
 .ol-fascia--notte .ol-notifica small { color: var(--ol-ardesia); }
 .ol-fascia--notte :is(.ui, .uim) .av--blu, .ol-fascia--notte :is(.ui, .uim) .av--notte { color: #fff; }
+
+/* promemoria: il riquadro icona non è una riga di testo */
+.promemoria li > .canale { flex: 0 0 auto; display: grid; width: calc(var(--u) * 5); height: calc(var(--u) * 5); }
+.promemoria .canale .ic { width: 55%; height: 55%; }
+.uim:has(.promemoria) { aspect-ratio: auto; }
+.promemoria { gap: calc(var(--u) * 1.6); }
+.palco:has(.promemoria) .nf-3 { bottom: -16%; right: -2%; }

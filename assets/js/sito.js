@@ -83,7 +83,7 @@
       .to(svg, { y: 0, rotate: 0, scale: 1, duration: .9, ease: 'elastic.out(1, .45)' });
   };
   if (!RIDOTTO) {
-    $$('main .ic, .piede .ic').forEach(s => s.classList.add('ic-anim'));
+    $$('main .ic, .piede .ic').forEach(s => { if (!s.closest('.ui, .uim, .ol-notifica')) s.classList.add('ic-anim'); });
     ScrollTrigger.batch($$('main .ic-anim'), {
       start: 'top 92%', once: true,
       onEnter: els => els.forEach((s, i) => disegna(s, i * .12)),
@@ -279,6 +279,7 @@
       });
     });
     const attiva = () => tabs.find(t => t.getAttribute('aria-selected') === 'true');
+    { const n = +new URLSearchParams(location.search).get('tab'); if (n && tabs[n - 1]) setTimeout(() => { box.scrollIntoView(); scegli(tabs[n - 1]); }, 300); }
     requestAnimationFrame(() => posiziona(attiva(), false));
     addEventListener('load', () => posiziona(attiva(), false));
     document.fonts && document.fonts.ready.then(() => posiziona(attiva(), false));
