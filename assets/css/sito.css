@@ -839,3 +839,20 @@ h1 { text-wrap: balance; }
   .uim__kpi { grid-template-columns: 1fr 1fr; }
   .uim__kpi .k:nth-child(3) { display: none; }
 }
+
+/* ------------------------------------------- V2: scala tipografica ridotta */
+.hero__testo h1 { font-size: clamp(2.25rem, 3vw + .75rem, 3.75rem); letter-spacing: -.03em; line-height: 1.05; margin-bottom: 24px; }
+.testa-pagina h1 { font-size: clamp(2.25rem, 3vw + .75rem, 3.75rem); }
+.titolo-xl { font-size: clamp(1.75rem, 1.5vw + 1rem, 2.625rem); line-height: 1.12; letter-spacing: -.025em; }
+.titolo-m { font-size: clamp(1.25rem, .5vw + 1rem, 1.625rem); }
+.ol-lead { font-size: clamp(1rem, .2vw + .92rem, 1.1875rem); line-height: 1.6; }
+.prodotto__t { font-size: clamp(1.75rem, 1vw + 1.1rem, 2.375rem); }
+.percorso-card__t { font-size: clamp(1.5rem, .8vw + 1.05rem, 2rem); }
+.flusso__nome { font-size: 1.1875rem; }
+.percorso__passo h3, .area h3, .fondamento h3 { font-size: 1.1875rem; }
+.sfida h3, .confronto h3 { font-size: 1.3125rem; }
+.servizio h3 { font-size: 1.125rem; }
+.dato-banda .ol-dato__valore { font-size: clamp(2rem, 2vw + 1rem, 3rem); }
+.mm-prod__t { font-size: 1.5rem; }
+.faq__voce summary { font-size: 1.0625rem; }
+.punti p, .prodotto__d, .percorso-card__d { font-size: 1rem; }
