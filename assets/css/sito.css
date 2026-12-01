@@ -955,3 +955,26 @@ h1 { text-wrap: balance; }
 .uim:has(.promemoria) { aspect-ratio: auto; }
 .promemoria { gap: calc(var(--u) * 1.6); }
 .palco:has(.promemoria) .nf-3 { bottom: -16%; right: -2%; }
+
+/* ------------------------------------- V2: sezioni blu notte nelle altre pagine */
+.ol-fascia--notte .servizio { background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.ol-fascia--notte .servizio:hover { background: rgba(255,255,255,.09); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+.ol-fascia--notte .servizio h3 { color: #fff; }
+.ol-fascia--notte .servizio p { color: var(--ol-on-dark-muted); }
+.ol-fascia--notte .servizio__eti { color: var(--ol-on-dark-muted); }
+.ol-fascia--notte .servizio__ic .ic .ln { stroke: #fff; }
+.ol-fascia--notte .servizio--azione { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14); }
+
+.ol-fascia--notte .faq, .ol-fascia--notte .faq__voce { border-color: rgba(255,255,255,.14); }
+.ol-fascia--notte .faq__voce summary { color: #fff; }
+.ol-fascia--notte .faq__segno { background: rgba(255,255,255,.08); }
+.ol-fascia--notte .faq__segno::before, .ol-fascia--notte .faq__segno::after { background: var(--ol-giallo); }
+.ol-fascia--notte .faq__risposta p { color: var(--ol-on-dark-muted); }
+
+.testa-pagina--notte { background: var(--ol-notte); padding-bottom: clamp(64px, 8vw, 112px); }
+.testa-pagina--notte h1 { color: #fff; }
+.testa-pagina--notte .ol-lead { color: var(--ol-on-dark-muted); }
+.testa-pagina--notte .briciole, .testa-pagina--notte .briciole a { color: var(--ol-on-dark-muted); }
+.testa-pagina--notte .briciole [aria-current] { color: #fff; }
+.testa-pagina--notte .occhiello { color: var(--ol-on-dark-muted); }
+.pagina-perchi .percorsi-fascia__inner { padding-top: clamp(48px, 6vw, 80px); }
