@@ -68,23 +68,29 @@
   lenis ? lenis.on('scroll', ({ scroll }) => suScroll(scroll)) : addEventListener('scroll', () => suScroll(scrollY), { passive: true });
 
   /* ---------------------------------------------------- Icone a tratto */
+  // tratto fluido: dissolvenza + disegno morbido, l'accento giallo arriva per ultimo
   const disegna = (svg, d = 0, veloce = false) => {
     const ln = $$('.ln', svg), ac = $$('.ac', svg);
     g.killTweensOf([...ln, ...ac]);
-    g.fromTo(ln, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: veloce ? .7 : 1.3, ease: 'power2.inOut', stagger: veloce ? .05 : .12, delay: d });
-    g.fromTo(ac, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .4, ease: 'power2.out', delay: d + (veloce ? .45 : .9) });
+    const dur = veloce ? 1 : 1.7;
+    g.fromTo(ln, { strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: dur, ease: 'power2.inOut', stagger: veloce ? .08 : .16, delay: d });
+    g.fromTo(ac, { strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: .7, ease: 'power3.out', delay: d + dur * .7 });
+  };
+  // al passaggio del mouse: piccolo movimento elastico, senza ridisegnare
+  const muovi = (svg) => {
+    g.killTweensOf(svg);
+    g.timeline().to(svg, { y: -3, rotate: -8, scale: 1.1, duration: .35, ease: 'power2.out', transformOrigin: '50% 50%' })
+      .to(svg, { y: 0, rotate: 0, scale: 1, duration: .9, ease: 'elastic.out(1, .45)' });
   };
   if (!RIDOTTO) {
-    $$('.ic').forEach(s => s.classList.add('ic-anim'));
-    // icone nel contenuto: si disegnano quando entrano nello schermo
-    ScrollTrigger.batch($$('main .ic, .piede .ic'), {
-      start: 'top 90%', once: true,
-      onEnter: els => els.forEach((s, i) => disegna(s, i * .08)),
+    $$('main .ic, .piede .ic').forEach(s => s.classList.add('ic-anim'));
+    ScrollTrigger.batch($$('main .ic-anim'), {
+      start: 'top 92%', once: true,
+      onEnter: els => els.forEach((s, i) => disegna(s, i * .12)),
     });
-    // ripasso veloce al passaggio del mouse sulle schede
-    $$('.prodotto, .percorso-card, .area, .servizio, .sfida, .percorso__passo, .fondamento, .mm-scheda, .mm-servizi a, .mm-varianti a, .mm-elenco a').forEach(c => {
+    $$('.prodotto, .percorso-card, .area, .servizio, .sfida, .percorso__passo, .fondamento, .mm-scheda, .promemoria li').forEach(c => {
       const s = $('.ic', c); if (!s) return;
-      c.addEventListener('mouseenter', () => disegna(s, 0, true));
+      c.addEventListener('mouseenter', () => muovi(s));
     });
   }
 
@@ -108,7 +114,6 @@
     if (prima) g.fromTo(fondo, { scaleY: 0 }, { scaleY: 1, duration: .55, ease: 'expo.out' });
     else g.set(fondo, { scaleY: 1 });
     g.fromTo($$('.mm-a', sez), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power3.out', stagger: .03, delay: prima ? .08 : 0 });
-    $$('.ic', sez).forEach((s, i) => disegna(s, .1 + i * .025, true));
   };
   const chiudiMM = () => {
     if (!attivo) return;
@@ -130,6 +135,7 @@
   testata.addEventListener('mouseenter', () => clearTimeout(timerChiudi));
   document.addEventListener('click', (e) => { if (attivo && !e.target.closest('[data-testata]')) chiudiMM(); });
 
+  { const m = new URLSearchParams(location.search).get('mm'); if (TEST && m) apriMM(m); }
   /* ------------------------------------------------------ Menu mobile */
   const burger = $('[data-burger]'), mobile = $('[data-mobile]');
   const chiudiMobile = () => {
@@ -204,37 +210,32 @@
       scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
   }
 
+  const contaNumeri = (box, d = 0) => $$('[data-num]', box).forEach(b => {
+    const fine = +b.dataset.num, mig = b.hasAttribute('data-migliaia'), o = { v: 0 };
+    const fmt = v => mig ? Math.round(v).toLocaleString('it-IT') : Math.round(v);
+    g.to(o, { v: fine, duration: 1.6, ease: 'power2.out', delay: d, onUpdate: () => { b.textContent = fmt(o.v); } });
+  });
   /* ------------------------------------------------------ Hero: mockup */
+  $$('[data-odonto] .odonto__arcata').forEach(a => { for (let i = 0; i < 16; i++) a.appendChild(document.createElement('i')); });
   const heroMockup = () => {
-    const comp = $('.hero .comp');
-    if (!comp) return;
-    const tl = g.timeline({ delay: .3 });
-    tl.fromTo($('.comp__foto', comp), { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' })
-      .fromTo($('.comp__foto img', comp), { scale: 1.3 }, { scale: 1, duration: 1.8, ease: 'expo.out' }, '<')
-      .fromTo($('.comp__blocco', comp), { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 1, ease: 'expo.inOut' }, '-=1.2')
-      .fromTo($('.comp__fin1', comp), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out' }, '-=.7')
-      .fromTo($('.comp__cerca', comp), { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 1, ease: 'expo.out' }, '-=.9')
-      .fromTo($('.comp__fin2', comp), { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out' }, '-=.8');
-    const appt = $$('.appt', comp);
-    if (appt.length) tl.fromTo(appt, { scale: .5, opacity: 0, transformOrigin: 'left top' }, { scale: 1, opacity: 1, duration: .5, ease: 'back.out(1.7)', stagger: { each: .06, from: 'random' } }, '-=.9');
-    const ora = $('.agenda__ora', comp);
-    if (ora) tl.fromTo(ora, { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: .8, ease: 'power3.out' }, '-=.3');
-    const denti = $$('.odonto__arcata i', comp);
-    if (denti.length) {
-      tl.fromTo(denti, { y: 6, opacity: 0 }, { y: 0, opacity: 1, duration: .4, ease: 'power3.out', stagger: .012 }, '-=.9');
-      [[3, 't-blu'], [6, 't-giallo'], [11, 't-blu'], [19, 't-notte'], [24, 't-blu'], [28, 't-giallo']].forEach(([i, c]) => tl.add(() => denti[i] && denti[i].classList.add(c)).to({}, { duration: .1 }));
-      tl.fromTo($$('.riga', comp), { x: 20, opacity: 0 }, { x: 0, opacity: 1, duration: .6, ease: 'power3.out', stagger: .1 }, '-=.5');
-    }
-    // illustrazione al tratto: si disegna
-    const tratti = $$('.comp__fin2 .illu .t, .comp__cerca .illu .t', comp);
-    tratti.forEach(el => { const l = el.getTotalLength ? el.getTotalLength() : 0; if (l) g.set(el, { strokeDasharray: l, strokeDashoffset: l }); });
-    tl.to(tratti, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut', stagger: .04 }, '-=1.4');
-    tl.fromTo($$('.comp__fin2 .illu .f', comp), { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: .6, ease: 'back.out(2)', stagger: .12 }, '-=.6');
-    // galleggiamento lento
-    g.to($('.comp__cerca', comp), { y: -8, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 3 });
+    const scena = $('.hero .palco');
+    if (!scena) return;
+    const ui = $('.ui, .uim', scena);
+    const tl = g.timeline({ delay: .25 });
+    tl.fromTo(ui, { y: 70, opacity: 0, scale: .97 }, { y: 0, opacity: 1, scale: 1, duration: 1.5, ease: 'expo.out' })
+      .fromTo($$('.ui__lato, .ui__testa, .k, .uim > *', ui), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: 'expo.out', stagger: .05 }, '-=1.1')
+      .fromTo($$('.k__barra span', ui), { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'expo.out' }, '-=.7')
+      .fromTo($$('.appt', ui), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'expo.out', stagger: { each: .06, from: 'start' } }, '-=1')
+      .fromTo($$('.agenda__ora', ui), { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 1.1, ease: 'power3.inOut' }, '-=.6')
+      .fromTo($$('.ui__dx > *', ui), { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: .9, ease: 'expo.out', stagger: .1 }, '-=1')
+      .fromTo($$('.lav i', ui), { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 1.2, ease: 'expo.out', stagger: .1 }, '-=.6')
+      .fromTo($$('.ol-notifica', scena), { y: 30, opacity: 0, scale: .94 }, { y: 0, opacity: 1, scale: 1, duration: 1.1, ease: 'expo.out', stagger: .22 }, '-=1');
+    contaNumeri(ui, 1.2);
+    const denti = $$('.odonto__arcata i', ui);
+    if (denti.length) { tl.fromTo(denti, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .5, stagger: .012, ease: 'power2.out' }, '-=1.2'); [[3,'t-blu'],[6,'t-giallo'],[13,'t-blu'],[19,'t-notte'],[22,'t-blu'],[29,'t-giallo']].forEach(([i, c], k) => setTimeout(() => denti[i] && denti[i].classList.add(c), 1400 + k * 160)); }
+    $$('.ol-notifica', scena).forEach((n, i) => g.to(n, { y: i ? 8 : -8, duration: 3.4 + i, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 3 }));
   };
   // odontogramma: crea i denti
-  $$('[data-odonto] .odonto__arcata').forEach(a => { for (let i = 0; i < 16; i++) a.appendChild(document.createElement('i')); });
   if (!RIDOTTO) heroMockup();
 
   /* ------------------------------------------- Mockup secondari (tab) */
@@ -242,12 +243,16 @@
     if (RIDOTTO || !pan) return;
     const barre = $$('.barre span', pan);
     if (barre.length) g.fromTo(barre, { scaleY: 0 }, { scaleY: 1, duration: 1, ease: 'expo.out', stagger: .05 });
-    $$('[data-num]', pan).forEach(b => { const o = { v: 0 }; g.to(o, { v: +b.dataset.num, duration: 1.4, ease: 'power2.out', onUpdate: () => { b.textContent = Math.round(o.v); } }); });
+    contaNumeri(pan);
+    $$('.k__barra span', pan).forEach(b => g.fromTo(b, { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'expo.out' }));
+    $$('.ol-notifica', pan).forEach(n => g.fromTo(n, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', delay: .5 }));
+    const denti = $$('.odonto__arcata i', pan);
+    if (denti.length) { g.fromTo(denti, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .5, stagger: .012, ease: 'power2.out' }); [[3,'t-blu'],[6,'t-giallo'],[13,'t-blu'],[19,'t-notte'],[22,'t-blu'],[29,'t-giallo']].forEach(([i, c], k) => setTimeout(() => denti[i] && denti[i].classList.add(c), 600 + k * 140)); }
+    $$('.riga', pan).forEach((r, i) => g.fromTo(r, { x: 20, opacity: 0 }, { x: 0, opacity: 1, duration: .7, ease: 'expo.out', delay: .3 + i * .1 }));
     $$('.promemoria li', pan).forEach((li, i) => g.fromTo(li, { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: .7, ease: 'expo.out', delay: i * .12 }));
     $$('.punti li', pan).forEach((li, i) => g.fromTo(li, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'expo.out', delay: .1 + i * .08 }));
-    $$('.ic', pan).forEach((s, i) => disegna(s, .2 + i * .1, true));
   };
-  $$('[data-num]').forEach(b => { b.textContent = RIDOTTO ? b.dataset.num : '0'; });
+
 
   /* --------------------------------------------------------------- Tab */
   $$('[data-tabs]').forEach(box => {
@@ -267,7 +272,10 @@
         if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); scegli(n); }
       });
     });
-    requestAnimationFrame(() => posiziona(tabs[0], false));
+    const attiva = () => tabs.find(t => t.getAttribute('aria-selected') === 'true');
+    requestAnimationFrame(() => posiziona(attiva(), false));
+    addEventListener('load', () => posiziona(attiva(), false));
+    document.fonts && document.fonts.ready.then(() => posiziona(attiva(), false));
     addEventListener('resize', () => posiziona(tabs.find(t => t.getAttribute('aria-selected') === 'true'), false));
     ScrollTrigger.create({ trigger: box, start: 'top 70%', once: true, onEnter: () => animaVista($('[role="tabpanel"]:not([hidden])', box)) });
   });
@@ -309,7 +317,7 @@
       if (!RIDOTTO) {
         const ics = $$('.scena__ic', scene[i]);
         g.fromTo(ics, { y: 30, opacity: 0, scale: .85 }, { y: 0, opacity: 1, scale: 1, duration: .8, ease: 'back.out(1.5)', stagger: .1 });
-        $$('.ic', scene[i]).forEach((s, k) => disegna(s, .15 + k * .1, true));
+        $$('.ic', scene[i]).forEach((s, k) => s.classList.contains('ic-anim') && disegna(s, .15 + k * .1, true));
       }
     };
     const avanza = () => {
