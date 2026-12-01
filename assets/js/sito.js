@@ -185,6 +185,12 @@
       ScrollTrigger.create({ trigger: h, start: 'top 88%', once: true,
         onEnter: () => g.to(parole, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: .045 }) });
     });
+    // evidenziatore giallo che si stende sotto la parola chiave
+    $$(':is(.hero__testo h1, .titolo-xl, .testa-pagina h1) em').forEach(em => {
+      if (em.closest('.ol-fascia--notte')) return;
+      em.classList.add('evid-attesa');
+      ScrollTrigger.create({ trigger: em, start: 'top 85%', once: true, onEnter: () => setTimeout(() => em.classList.remove('evid-attesa'), 500) });
+    });
     ScrollTrigger.batch('.anim-su', { start: 'top 90%', once: true,
       onEnter: els => g.fromTo(els, { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: .08, delay: .1 }) });
     ScrollTrigger.batch('.anim-scheda', { start: 'top 90%', once: true,

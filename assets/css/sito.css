@@ -892,3 +892,59 @@ h1 { text-wrap: balance; }
   .prodotto__testo { width: auto; }
   .prodotto__schermo { left: 24px; top: auto; bottom: -260px; width: 640px; }
 }
+
+/* ------------------------------------------------ V2: più giallo d'accento
+   Il giallo non è mai testo su chiaro (1,7:1): diventa evidenziatore, cerchi,
+   filetti e dettagli. Su scuro resta il colore della parola chiave. */
+:is(.hero__testo h1, .titolo-xl, .testa-pagina h1) em {
+  color: var(--ol-notte); position: relative; z-index: 0; white-space: nowrap; }
+:is(.hero__testo h1, .titolo-xl, .testa-pagina h1) em::after {
+  content: ""; position: absolute; z-index: -1; left: -.06em; right: -.06em; bottom: .06em; height: .34em;
+  background: var(--ol-giallo); border-radius: .08em; transform-origin: left center; transform: scaleX(var(--evid, 1)); transition: transform 1s var(--ease); }
+.ol-fascia--notte .titolo-xl em { color: var(--ol-giallo); }
+.ol-fascia--notte .titolo-xl em::after { display: none; }
+.js .evid-attesa { --evid: 0; }
+
+.occhiello { display: inline-flex; align-items: center; gap: 12px; }
+.occhiello::before { content: ""; width: 20px; height: 8px; border-radius: 4px; background: var(--ol-giallo); transform: rotate(-45deg); flex: none; }
+
+.flusso__nodo { box-shadow: inset 0 0 0 3px var(--ol-giallo) !important; }
+.flusso__passo.is-on .flusso__nodo { background: var(--ol-giallo) !important; color: var(--ol-notte) !important; }
+.flusso__linea span { background: var(--ol-giallo); }
+
+.punti__n { background: var(--ol-giallo); color: var(--ol-notte); }
+.schede-tab__lista button[aria-selected="true"]::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: 6px; height: 2px; border-radius: 2px; background: var(--ol-giallo); }
+.percorso__passo { border-top-color: var(--ol-giallo); border-top-width: 3px; }
+.prodotto:not(.prodotto--notte) .cta-tonda::before { background: var(--ol-giallo); color: var(--ol-notte); }
+.percorso-card__eti, .storia__seg, .vista__occhiello { color: var(--ol-notte); }
+.storia__play::after { border-left-color: var(--ol-notte); }
+.storia__play { background: var(--ol-giallo); }
+.eyebrow::before { box-shadow: inset 0 0 0 7px var(--ol-giallo-100), inset 0 0 0 12px var(--ol-giallo); }
+.lavori > span { box-shadow: inset 3px 0 0 var(--ol-giallo); }
+
+/* ------------------------------------------------ V2: sezioni blu notte */
+.ol-fascia--notte .occhiello { color: var(--ol-on-dark-muted); }
+.ol-fascia--notte .titolo-m { color: #fff; }
+.ol-fascia--notte .flusso__testo { background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.ol-fascia--notte .flusso__nome { color: #fff; }
+.ol-fascia--notte .flusso__d { color: var(--ol-on-dark-muted); }
+.ol-fascia--notte .flusso__n { color: var(--ol-giallo); }
+.ol-fascia--notte .flusso__nodo { background: var(--ol-notte) !important; color: #fff; }
+.ol-fascia--notte .flusso__passo.is-on .flusso__nodo { background: var(--ol-giallo) !important; color: var(--ol-notte) !important; }
+.ol-fascia--notte .flusso__linea { background: rgba(255,255,255,.14); }
+
+.ol-fascia--notte .schede-tab__lista { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+.ol-fascia--notte .schede-tab__lista button { color: var(--ol-on-dark-muted); }
+.ol-fascia--notte .schede-tab__lista button[aria-selected="true"] { color: var(--ol-notte); }
+.ol-fascia--notte .schede-tab__lista button[aria-selected="true"]::after { display: none; }
+.ol-fascia--notte .schede-tab__indicatore { background: var(--ol-giallo); }
+.ol-fascia--notte .punti p { color: var(--ol-on-dark-muted); }
+.ol-fascia--notte .punti b { color: #fff; }
+.ol-fascia--notte .ui, .ol-fascia--notte .uim { box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+
+/* i mockup e le notifiche restano «schermo chiaro» anche dentro le sezioni scure */
+.ol-fascia--notte :is(.ui, .uim, .ol-notifica) :is(b, strong, h3) { color: var(--ol-notte); }
+.ol-fascia--notte :is(.ui, .uim) p.ui__h { color: var(--ol-notte); }
+.ol-fascia--notte :is(.ui, .uim) p.ui__sub { color: #6B7686; }
+.ol-fascia--notte .ol-notifica small { color: var(--ol-ardesia); }
+.ol-fascia--notte :is(.ui, .uim) .av--blu, .ol-fascia--notte :is(.ui, .uim) .av--notte { color: #fff; }
