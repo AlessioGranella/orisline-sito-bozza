@@ -1192,3 +1192,6 @@ h1 { text-wrap: balance; }
 :is(.hero__testo h1, .titolo-xl, .testa-pagina h1) em { color: var(--ol-blu); white-space: normal; }
 :is(.hero__testo h1, .titolo-xl, .testa-pagina h1) em::after { display: none !important; }
 .ol-fascia--notte .titolo-xl em, .testa-pagina--notte h1 em, .video-banda__t em { color: var(--ol-giallo); }
+
+/* Tab: niente linea gialla sotto la voce attiva */
+.schede-tab__lista button[aria-selected="true"]::after { display: none !important; }
