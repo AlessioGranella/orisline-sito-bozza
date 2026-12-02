@@ -1066,3 +1066,9 @@ h1 { text-wrap: balance; }
 .soluzione__anteprima--lavori { height: auto; min-height: 320px; margin-top: auto; padding-top: 40px; }
 #soluzioni > .ol-fascia__inner { padding-bottom: 0; }
 @media (max-width: 960px) { .soluzione__anteprima { height: 260px; } .soluzione--notte .soluzione__anteprima > .ui { width: 640px; } .soluzione__anteprima--lavori { min-height: 0; height: auto; } }
+
+/* V3: foto nelle tab (stile fotografico v2/v3) */
+.vista__foto { position: relative; }
+.vista__foto > img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--ol-radius-lg); }
+.vista__foto .nf-1 { left: -6%; bottom: 8%; }
+@media (max-width: 960px) { .vista__foto .nf-1 { left: 12px; bottom: 12px; } }
