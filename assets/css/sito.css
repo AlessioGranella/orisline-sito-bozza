@@ -1072,3 +1072,118 @@ h1 { text-wrap: balance; }
 .vista__foto > img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--ol-radius-lg); }
 .vista__foto .nf-1 { left: -6%; bottom: 8%; }
 @media (max-width: 960px) { .vista__foto .nf-1 { left: 12px; bottom: 12px; } }
+
+/* =====================================================================
+   V3 — PAGINE OrisDent, Piccoli studi, DentIA (wireframe «concept»)
+   ===================================================================== */
+.pagina-v3 .intestazione { max-width: 760px; }
+.pagina-v3 .intestazione .ol-lead { margin: 20px 0 0; }
+.intestazione--larga { max-width: 1000px !important; }
+
+/* Nome del prodotto sopra il titolo */
+.nome-prodotto { display: inline-flex; align-items: center; gap: 12px; font-size: 1.125rem; font-weight: 600; color: var(--ol-notte); margin-bottom: 14px; }
+.nome-prodotto::before { content: ""; width: 20px; height: 8px; border-radius: 4px; background: var(--ol-giallo); transform: rotate(-45deg); }
+
+/* Hero OrisDent: mockup reale su più dispositivi */
+.hero__dispositivi { margin: 0; padding: 0; }
+.hero__dispositivi img { display: block; width: 100%; height: auto; }
+.hero__dispositivi figcaption { margin-top: 12px; font-size: .8125rem; color: var(--ol-ardesia); text-align: center; }
+.hero__foto > img { aspect-ratio: 5 / 4; }
+
+/* Fascia a colonne (dati, prove) */
+.fiducia--colonne .fiducia__lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; justify-content: stretch; padding-block: 28px; }
+.fiducia--quattro .fiducia__lista { grid-template-columns: repeat(4, 1fr); }
+.fiducia--colonne .fiducia__lista li { flex-direction: column; align-items: flex-start; gap: 4px; padding: 2px 28px; border-left: 1px solid var(--ol-blu-100); font-size: 1rem; }
+.fiducia--colonne .fiducia__lista li:first-child { border-left: 0; padding-left: 0; }
+.fiducia--colonne .fiducia__lista li::before { display: none; }
+.fiducia--colonne .fiducia__lista b { font-size: 1.25rem; font-weight: 600; color: var(--ol-notte); }
+.fiducia--colonne .fiducia__lista b + span { color: var(--ol-ardesia); }
+@media (max-width: 900px) {
+  .fiducia--colonne .fiducia__lista, .fiducia--quattro .fiducia__lista { grid-template-columns: 1fr 1fr; gap: 20px 0; }
+  .fiducia--colonne .fiducia__lista li:nth-child(odd) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 520px) { .fiducia--colonne .fiducia__lista, .fiducia--quattro .fiducia__lista { grid-template-columns: 1fr; } .fiducia--colonne .fiducia__lista li { border-left: 0; padding-left: 0; } }
+
+/* Pain point su fondo bianco */
+.ol-fascia--bianco .sfida { box-shadow: inset 0 0 0 1px var(--ol-linea); }
+.ciclo__nota { margin: 20px 0 0; text-align: center; font-size: .8125rem; color: var(--ol-on-dark-muted) !important; }
+.ol-fascia--nebbia .servizio { background: var(--ol-bianco); }
+.ol-fascia--nebbia .confronto__col:not(.confronto__col--con) { background: var(--ol-bianco); }
+
+/* Tabella Air / Q */
+.tabella-scorri { overflow-x: auto; border-radius: var(--ol-radius-lg); box-shadow: inset 0 0 0 1px var(--ol-linea); }
+.tabella { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 1rem; }
+.tabella th, .tabella td { text-align: left; vertical-align: top; padding: 18px 24px; border-bottom: 1px solid var(--ol-linea); }
+.tabella thead th { background: var(--ol-bianco); font-size: 1.25rem; font-weight: 600; color: var(--ol-notte); padding-block: 22px; border-bottom: 2px solid var(--ol-notte); }
+.tabella thead th:first-child { font-size: .8125rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ol-ardesia); vertical-align: middle; }
+.tabella__ic { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--ol-blu-50); margin-right: 12px; vertical-align: -10px; }
+.tabella__ic .ic { width: 22px; height: 22px; }
+.tabella tbody th { width: 22%; font-weight: 500; color: var(--ol-notte); background: var(--ol-nebbia); }
+.tabella td { width: 39%; color: var(--ol-ardesia); }
+.tabella tbody tr:last-child > * { border-bottom: 0; }
+.tabella__chiave td { color: var(--ol-notte); font-weight: 500; box-shadow: inset 0 3px 0 var(--ol-giallo); }
+
+/* Piccoli studi: i problemi */
+.dolori { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.dolore { display: grid; grid-template-columns: 48px 1fr; gap: 20px; padding: 28px 0; border-top: 1px solid var(--ol-linea); }
+.dolore .tessera { width: 48px; height: 48px; border-radius: 14px; background: var(--ol-blu-50); }
+.dolore .tessera .ic { width: 26px; height: 26px; }
+.dolore h3 { margin: 0 0 6px; font-size: 1.1875rem; }
+.dolore p { margin: 0; font-size: 1rem; }
+.chiusa { margin: 40px 0 0; max-width: 62ch; padding-left: 20px; border-left: 3px solid var(--ol-giallo); font-size: 1.1875rem; line-height: 1.5; color: var(--ol-notte) !important; }
+@media (max-width: 800px) { .dolori { grid-template-columns: 1fr; } }
+
+.vista__p { margin: 16px 0 20px; font-size: 1.0625rem; }
+
+/* Tre step */
+.passi { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.passo { border-top: 1px solid var(--ol-linea); padding-top: 24px; }
+.passo__n { display: block; font-size: clamp(3.5rem, 4vw + 1rem, 5.5rem); font-weight: 600; line-height: 1; letter-spacing: -.04em; color: var(--ol-blu); margin-bottom: 20px; }
+.passo h3 { margin: 0 0 10px; font-size: 1.3125rem; }
+.passo p { margin: 0; font-size: 1rem; }
+.pagina-piccoli .azioni-sotto { justify-content: flex-start; }
+@media (max-width: 860px) { .passi { grid-template-columns: 1fr; } }
+
+/* Una storia come la tua */
+.caso { max-width: 1000px; margin: 0 auto; display: grid; gap: 28px; justify-items: start; }
+.caso__video { width: 100%; aspect-ratio: 16 / 9 !important; border-radius: var(--ol-radius-lg); }
+.caso__dati { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.caso__dato { display: grid; gap: 6px; padding-top: 18px; border-top: 1px solid var(--ol-linea); }
+.caso__dato b { font-size: 1.75rem; font-weight: 600; color: var(--ol-notte); letter-spacing: -.02em; }
+.caso__dato b span { color: var(--ol-blu); }
+.caso__dato > span { font-size: .9375rem; color: var(--ol-ardesia); }
+@media (max-width: 700px) { .caso__dati { grid-template-columns: 1fr; gap: 12px; } }
+
+/* DentIA */
+.disponibile { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; font-size: .9375rem; color: var(--ol-ardesia); }
+.disponibile span:first-child { margin-right: 4px; }
+.disponibile__chip { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; background: var(--ol-blu-50); color: var(--ol-notte); font-weight: 500; }
+.schermata { position: relative; }
+.schermata > img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px var(--ol-linea), 0 30px 70px rgba(12,35,64,.14); }
+.schermata .nf-1 { left: -6%; bottom: -8%; }
+@media (max-width: 960px) { .schermata .nf-1 { left: 12px; bottom: -24px; } }
+
+.alterni { display: grid; gap: clamp(56px, 7vw, 104px); }
+.alterno { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.alterno--inverso .alterno__testo { order: 2; }
+.alterno__n { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ol-giallo); color: var(--ol-notte); font-size: .875rem; font-weight: 600; margin-bottom: 18px; }
+.alterno__testo p { font-size: 1.0625rem; margin: 12px 0 0; }
+@media (max-width: 900px) { .alterno { grid-template-columns: 1fr; } .alterno--inverso .alterno__testo { order: 0; } }
+
+.percorso--tre { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) { .percorso--tre { grid-template-columns: 1fr; } }
+
+.dettagli { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.dettaglio { display: grid; grid-template-columns: 44px 1fr; gap: 18px; padding: 28px 0; border-top: 1px solid var(--ol-notte-200); }
+.dettaglio__n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ol-notte); font-size: .9375rem; font-weight: 600; color: var(--ol-notte); }
+.dettaglio h3 { margin: 6px 0 8px; font-size: 1.1875rem; }
+.dettaglio p { margin: 0; font-size: 1rem; }
+.da-validare { margin-top: 10px !important; display: inline-block; padding: 4px 10px; border-radius: 8px; background: var(--ol-giallo-100); color: var(--ol-giallo-800) !important; font-size: .8125rem !important; }
+@media (max-width: 860px) { .dettagli { grid-template-columns: 1fr; } }
+
+.fa-per-te { display: grid; grid-template-columns: 1fr 1.4fr; gap: 32px 80px; align-items: start; }
+.se-lista { list-style: none; margin: 0 0 32px; padding: 0; display: grid; }
+.se-lista li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--ol-linea); font-size: 1.125rem; color: var(--ol-notte); }
+.se-lista li:first-child { border-top: 1px solid var(--ol-linea); }
+.se-lista li::before { content: ""; width: 18px; height: 7px; margin-top: 10px; border-radius: 4px; background: var(--ol-giallo); transform: rotate(-45deg); }
+@media (max-width: 960px) { .fa-per-te { grid-template-columns: 1fr; } }

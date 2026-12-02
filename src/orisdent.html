@@ -3,9 +3,9 @@
 <head>
 <!--@include _head.html-->
 <title>OrisDent — Orisline</title>
-<meta name="description" content="OrisDent, il gestionale Orisline per lo studio dentistico.">
+<meta name="description" content="OrisDent, il gestionale Orisline per lo studio dentistico: installato (Q) o in cloud (Air).">
 </head>
-<body class="pagina-orisdent">
+<body class="pagina-orisdent pagina-v3">
 <!--@include _header.html-->
 
 <main id="contenuto">
@@ -15,22 +15,31 @@
     <div class="contenitore hero__griglia">
       <div class="hero__testo">
         <nav class="briciole anim-su" aria-label="Percorso"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">OrisDent</span></nav>
-        <span class="occhiello anim-su">OrisDent</span>
+        <span class="nome-prodotto anim-su">OrisDent</span>
         <h1 class="anim-titolo">[Headline OrisDent]</h1>
         <p class="ol-lead anim-su">[Sub-headline: il valore di OrisDent per lo studio dentistico.]</p>
         <div class="anim-su"><a class="ol-btn ol-btn--primario" href="#demo">Demo gratuita: prenota <i aria-hidden="true">↗</i></a></div>
       </div>
-      <div class="hero__visual">
-        <div class="hero__scena hero__scena--od" data-velocita="-0.05"><!--@include _ui-cartella.html--></div>
-      </div>
+      <figure class="hero__visual hero__dispositivi">
+        <img src="assets/img/orisdent-air-dispositivi.webp" alt="OrisDent Air aperto sulla scheda paziente, con agenda e risultati dello studio su più dispositivi" width="2000" height="914">
+        <figcaption>Scheda paziente, agenda e risultati in OrisDent Air</figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- 02 LE SFIDE QUOTIDIANE -->
-  <section class="ol-fascia ol-fascia--nebbia">
+  <!-- DATI -->
+  <section class="fiducia fiducia--colonne" aria-label="OrisDent in breve">
+    <ul class="fiducia__lista">
+      <li><b>Lorem ipsum</b><span>Dato 1 da definire</span></li>
+      <li><b>Lorem ipsum</b><span>Dato 2 da definire</span></li>
+      <li><b>Lorem ipsum</b><span>Dato 3 da definire</span></li>
+    </ul>
+  </section>
+
+  <!-- 02 PAIN POINT -->
+  <section class="ol-fascia ol-fascia--bianco">
     <div class="ol-fascia__inner">
       <div class="intestazione">
-        <span class="occhiello anim-su">Le sfide quotidiane</span>
         <h2 class="titolo-xl anim-titolo">[Le difficoltà nella gestione dello studio]</h2>
       </div>
       <div class="griglia-3">
@@ -44,11 +53,8 @@
   <!-- 03 LA RISPOSTA ORISDENT -->
   <section class="ol-fascia ol-fascia--notte motore" data-motore>
     <div class="ol-fascia__inner">
-      <div class="intestazione intestazione--due">
-        <div>
-          <span class="occhiello anim-su">La risposta OrisDent</span>
-          <h2 class="titolo-xl anim-titolo">Il motore dello studio, sempre <em>acceso</em></h2>
-        </div>
+      <div class="intestazione">
+        <h2 class="titolo-xl anim-titolo">La risposta di OrisDent: un motore sempre <em>acceso</em></h2>
         <p class="ol-lead anim-su">[Testo introduttivo all’animazione e al ruolo della piattaforma nelle attività dello studio.]</p>
       </div>
       <div class="ciclo">
@@ -68,16 +74,16 @@
           <div class="scena"><span class="scena__ic"><i data-ic="agenda"></i></span><span class="scena__ic"><i data-ic="fattura"></i></span><span class="scena__ic"><i data-ic="materiali"></i></span></div>
           <div class="scena"><span class="scena__ic"><i data-ic="messaggio"></i></span><span class="scena__ic"><i data-ic="risultati"></i></span><span class="scena__ic"><i data-ic="persona"></i></span></div>
         </div>
+        <p class="ciclo__nota">Sequenza indicativa · contenuti e animazione da definire</p>
       </div>
     </div>
   </section>
 
   <!-- 04 LE VARIANTI -->
-  <section class="ol-fascia ol-fascia--bianco">
+  <section class="ol-fascia ol-fascia--nebbia">
     <div class="ol-fascia__inner">
       <div class="intestazione">
-        <span class="occhiello anim-su">Le varianti</span>
-        <h2 class="titolo-xl anim-titolo">OrisDent Q e OrisDent Air</h2>
+        <h2 class="titolo-xl anim-titolo">OrisDent Q e OrisDent <em>Air</em></h2>
       </div>
       <div class="prodotti prodotti--pari">
         <a class="prodotto anim-scheda" href="#" data-todo>
@@ -85,20 +91,44 @@
           <span class="prodotto__ic"><i data-ic="schermo"></i></span>
           <span class="prodotto__t">OrisDent Q</span>
           <span class="prodotto__d">Il gestionale storico di Orisline e la variante più ricca di funzionalità, installata sui computer dello studio.</span>
-          <span class="ol-btn ol-btn--primario">Scopri OrisDent Q <i aria-hidden="true">↗</i></span>
+          <span class="cta-tonda">Scopri OrisDent Q</span>
         </a>
         <a class="prodotto anim-scheda" href="#" data-todo>
           <span class="prodotto__occhiello">Cloud</span>
           <span class="prodotto__ic"><i data-ic="nuvola"></i></span>
           <span class="prodotto__t">OrisDent Air</span>
           <span class="prodotto__d">La variante più recente e agile. In cloud, puoi accedere al gestionale anche fuori dallo studio.</span>
-          <span class="ol-btn ol-btn--primario">Scopri OrisDent Air <i aria-hidden="true">↗</i></span>
+          <span class="cta-tonda">Scopri OrisDent Air</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- DATO -->
+  <!-- 05 DUE MODI DI USARLA -->
+  <section class="ol-fascia ol-fascia--bianco">
+    <div class="ol-fascia__inner">
+      <div class="intestazione">
+        <h2 class="titolo-xl anim-titolo">Una piattaforma, due modi di <em>usarla</em></h2>
+        <p class="ol-lead anim-su">OrisDent esiste installato (Q) o in cloud (Air). Stessa esperienza OrisLine, scelte diverse su dove stanno i dati e come lavori.</p>
+      </div>
+      <div class="tabella-scorri anim-su">
+        <table class="tabella">
+          <thead><tr><th scope="col">Caratteristica</th><th scope="col"><span class="tabella__ic"><i data-ic="nuvola"></i></span>OrisDent Air</th><th scope="col"><span class="tabella__ic"><i data-ic="schermo"></i></span>OrisDent Q</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Dove gira</th><td>In cloud, dal browser</td><td>Installato sui computer dello studio</td></tr>
+            <tr><th scope="row">Da dove lo usi</th><td>Computer, tablet, smartphone connessi a internet</td><td>Dai computer dello studio</td></tr>
+            <tr><th scope="row">Server e backup</th><td>Nessun server da comprare o gestire. Backup a carico nostro</td><td>Server in studio, gestito con il tuo fornitore IT</td></tr>
+            <tr><th scope="row">Aggiornamenti</th><td>Automatici e inclusi</td><td>Installati periodicamente</td></tr>
+            <tr><th scope="row">Dispositivi collegati</th><td>Radiografici, tavolette di firma, lettore tessera sanitaria</td><td>Radiografici, tavolette di firma, lettore tessera sanitaria</td></tr>
+            <tr><th scope="row">Funzioni</th><td>Il set di funzioni base, ideale per gli studi nuovi o più piccoli</td><td>Il set di funzioni più ampio, per studi strutturati</td></tr>
+            <tr class="tabella__chiave"><th scope="row">Fa per te se</th><td>Vuoi libertà di accesso e zero infrastruttura</td><td>Vuoi il massimo controllo e hai già un’infrastruttura</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATO CLIENTI -->
   <section class="dato-banda" aria-label="Clienti Orisline">
     <div class="contenitore dato-banda__inner">
       <div class="dato-banda__dato anim-su"><span class="ol-dato__valore">[N. CLIENTI]</span><span><b>[Clienti Orisline]</b><small class="nota">Dato da validare</small></span></div>
@@ -109,11 +139,8 @@
   <!-- 06 LE AREE FUNZIONALI -->
   <section class="ol-fascia ol-fascia--bianco">
     <div class="ol-fascia__inner">
-      <div class="intestazione intestazione--due">
-        <div>
-          <span class="occhiello anim-su">Le aree funzionali</span>
-          <h2 class="titolo-xl anim-titolo">Dagli appuntamenti al controllo gestionale, in un solo ambiente <em>specializzato</em></h2>
-        </div>
+      <div class="intestazione">
+        <h2 class="titolo-xl anim-titolo">Dagli appuntamenti al controllo gestionale, in un solo ambiente <em>specializzato</em></h2>
         <p class="ol-lead anim-su">OrisDent è una piattaforma ampia, profonda e specializzata. Cinque aree funzionali per gestire i processi dello studio dentistico e servizi aggiuntivi per estendere OrisDent.</p>
       </div>
       <div class="griglia-3">
@@ -129,38 +156,34 @@
   </section>
 
   <!-- 07 SERVIZI AGGIUNTIVI -->
-  <section class="ol-fascia ol-fascia--notte" id="servizi">
+  <section class="ol-fascia ol-fascia--nebbia" id="servizi">
     <div class="ol-fascia__inner">
-      <div class="intestazione intestazione--due">
-        <div>
-          <span class="occhiello anim-su">Servizi Aggiuntivi</span>
-          <h2 class="titolo-xl anim-titolo">Estendi le funzionalità di <em>OrisDent</em></h2>
-        </div>
+      <div class="intestazione">
+        <h2 class="titolo-xl anim-titolo">Estendi le funzionalità di <em>OrisDent</em></h2>
         <p class="ol-lead anim-su">Scegli gli strumenti da approfondire, dalla comunicazione con il paziente alla firma elettronica e alla protezione dei dati.</p>
       </div>
       <div class="servizi">
-        <a class="servizio anim-scheda" href="#" data-todo><span class="servizio__eti">Studio dentistico <span aria-hidden="true">↗</span></span><span class="servizio__ic"><i data-ic="firma"></i></span><h3>OrisPaperLess</h3><p>Fai firmare i documenti dello studio, anche a distanza.</p><span class="link-freccia">Scopri di più <span aria-hidden="true">↗</span></span></a>
-        <a class="servizio anim-scheda" href="#" data-todo><span class="servizio__eti">Studio dentistico <span aria-hidden="true">↗</span></span><span class="servizio__ic"><i data-ic="ia"></i></span><h3>dentIA</h3><p>Dalla radiografia a un piano di cura più chiaro.</p><span class="link-freccia">Scopri di più <span aria-hidden="true">↗</span></span></a>
-        <a class="servizio anim-scheda" href="#" data-todo><span class="servizio__eti">Studio dentistico <span aria-hidden="true">↗</span></span><span class="servizio__ic"><i data-ic="messaggio"></i></span><h3>OrisCommunication</h3><p>Promemoria e richiami senza rincorrere ogni scadenza.</p><span class="link-freccia">Scopri di più <span aria-hidden="true">↗</span></span></a>
-        <a class="servizio anim-scheda" href="#" data-todo><span class="servizio__eti">Studio dentistico <span aria-hidden="true">↗</span></span><span class="servizio__ic"><i data-ic="prenota"></i></span><h3>Online Booking</h3><p>Apri l’agenda alle prenotazioni anche fuori orario.</p><span class="link-freccia">Scopri di più <span aria-hidden="true">↗</span></span></a>
+        <a class="servizio anim-scheda" href="#" data-todo><span class="servizio__eti">Studio dentistico <span aria-hidden="true">↗</span></span><span class="servizio__ic"><i data-ic="firma"></i></span><h3>OrisPaperLess</h3><p>Il paziente firma. Il documento è già al suo posto.</p><span class="link-freccia">Scopri di più <span aria-hidden="true">↗</span></span></a>
+        <a class="servizio anim-scheda" href="dentia.html"><span class="servizio__eti">Studio dentistico <span aria-hidden="true">↗</span></span><span class="servizio__ic"><i data-ic="ia"></i></span><h3>DentIA</h3><p>L’analisi in 2 secondi. L’ultima parola è sempre tua.</p><span class="link-freccia">Scopri di più <span aria-hidden="true">↗</span></span></a>
+        <a class="servizio anim-scheda" href="#" data-todo><span class="servizio__eti">Studio dentistico <span aria-hidden="true">↗</span></span><span class="servizio__ic"><i data-ic="messaggio"></i></span><h3>OrisCommunication</h3><p>Meno appuntamenti mancati, più continuità in agenda.</p><span class="link-freccia">Scopri di più <span aria-hidden="true">↗</span></span></a>
+        <a class="servizio anim-scheda" href="#" data-todo><span class="servizio__eti">Studio dentistico <span aria-hidden="true">↗</span></span><span class="servizio__ic"><i data-ic="prenota"></i></span><h3>Online Booking</h3><p>Appuntamenti in agenda, anche a studio chiuso.</p><span class="link-freccia">Scopri di più <span aria-hidden="true">↗</span></span></a>
         <a class="servizio anim-scheda" href="#" data-todo><span class="servizio__eti">Studio dentistico <span aria-hidden="true">↗</span></span><span class="servizio__ic"><i data-ic="video"></i></span><h3>MyEduco</h3><p>Spiega il piano di cura con video animati.</p><span class="link-freccia">Scopri di più <span aria-hidden="true">↗</span></span></a>
         <a class="servizio anim-scheda" href="#" data-todo><span class="servizio__eti">Studio dentistico <span aria-hidden="true">↗</span></span><span class="servizio__ic"><i data-ic="scudo"></i></span><h3>OrisSafe</h3><p>Proteggi i dati e prepara la ripartenza dello studio.</p><span class="link-freccia">Scopri di più <span aria-hidden="true">↗</span></span></a>
         <a class="servizio anim-scheda" href="#" data-todo><span class="servizio__eti">Studio e laboratorio <span aria-hidden="true">↗</span></span><span class="servizio__ic"><i data-ic="squadra"></i></span><h3>OrisCeph Q</h3><p>Tracciati cefalometrici per lo studio del caso.</p><span class="link-freccia">Scopri di più <span aria-hidden="true">↗</span></span></a>
-        <div class="servizio servizio--azione anim-scheda"><a class="ol-btn ol-btn--secondario ol-btn--su-scuro" href="#" data-todo>Scarica brochure <i aria-hidden="true">↓</i></a></div>
       </div>
+      <div class="azioni-sotto anim-su"><a class="ol-btn ol-btn--secondario" href="#" data-todo>Scarica brochure <i aria-hidden="true">↓</i></a></div>
     </div>
   </section>
 
-  <!-- 08 HIGHLIGHT TECNICI -->
+  <!-- 08 FONDAMENTA TECNICHE -->
   <section class="ol-fascia ol-fascia--bianco">
     <div class="ol-fascia__inner">
       <div class="intestazione">
-        <span class="occhiello anim-su">Highlight tecnici</span>
-        <h2 class="titolo-xl anim-titolo">Le fondamenta di OrisDent</h2>
+        <h2 class="titolo-xl anim-titolo">Le fondamenta tecniche di <em>OrisDent</em></h2>
       </div>
       <div class="fondamenta">
         <article class="fondamento anim-scheda"><span class="tessera"><i data-ic="scudo"></i></span><h3>Protezione e sicurezza</h3><p>Approfondisci la protezione dei dati e la continuità operativa dello studio con OrisSafe.</p><a class="link-freccia" href="#" data-todo>Approfondisci <span aria-hidden="true">↗</span></a></article>
-        <article class="fondamento anim-scheda"><span class="tessera"><i data-ic="ia"></i></span><h3>Intelligenza artificiale</h3><p>Scopri come dentIA supporta l’odontoiatra nell’analisi delle radiografie e nella preparazione del piano di cura.</p><a class="link-freccia" href="#" data-todo>Approfondisci <span aria-hidden="true">↗</span></a></article>
+        <article class="fondamento anim-scheda"><span class="tessera"><i data-ic="ia"></i></span><h3>Intelligenza artificiale</h3><p>Scopri come DentIA supporta l’odontoiatra nell’analisi delle radiografie e nella preparazione del piano di cura.</p><a class="link-freccia" href="dentia.html">Approfondisci <span aria-hidden="true">↗</span></a></article>
         <article class="fondamento anim-scheda"><span class="tessera"><i data-ic="documenti"></i></span><h3>Dematerializzazione a norma</h3><p>Raccogli le firme e gestisci in digitale i documenti dello studio con OrisPaperLess.</p><a class="link-freccia" href="#" data-todo>Approfondisci <span aria-hidden="true">↗</span></a></article>
         <article class="fondamento anim-scheda"><span class="tessera"><i data-ic="lucchetto"></i></span><h3>Conformità GDPR</h3><p>Approfondisci con il team accessi, trattamento dei dati e documentazione per la tua configurazione.</p><a class="link-freccia" href="#" data-todo>Approfondisci <span aria-hidden="true">↗</span></a></article>
       </div>
@@ -175,41 +198,39 @@
     </div>
   </section>
 
-  <!-- 10 IL CONFRONTO -->
-  <section class="ol-fascia ol-fascia--bianco">
+  <!-- 09 IL CONFRONTO -->
+  <section class="ol-fascia ol-fascia--nebbia">
     <div class="ol-fascia__inner">
       <div class="intestazione">
-        <span class="occhiello anim-su">Il confronto</span>
-        <h2 class="titolo-xl anim-titolo">With / Without <em>OrisDent</em></h2>
+        <h2 class="titolo-xl anim-titolo">Il <em>confronto</em></h2>
       </div>
       <div class="confronto">
-        <div class="confronto__col anim-scheda">
-          <span class="confronto__eti">Without OrisDent</span>
-          <h3>[La situazione di partenza]</h3>
-          <ul class="confronto__lista confronto__lista--meno">
-            <li>[Criticità o attività da migliorare 1]</li><li>[Criticità o attività da migliorare 2]</li><li>[Criticità o attività da migliorare 3]</li><li>[Criticità o attività da migliorare 4]</li>
-          </ul>
-        </div>
         <div class="confronto__col confronto__col--con anim-scheda">
-          <span class="confronto__eti">With OrisDent</span>
+          <span class="confronto__eti">Con OrisDent</span>
           <h3>[Il cambiamento con la piattaforma]</h3>
           <ul class="confronto__lista confronto__lista--piu">
             <li>[Beneficio corrispondente 1]</li><li>[Beneficio corrispondente 2]</li><li>[Beneficio corrispondente 3]</li><li>[Beneficio corrispondente 4]</li>
+          </ul>
+        </div>
+        <div class="confronto__col anim-scheda">
+          <span class="confronto__eti">Senza OrisDent</span>
+          <h3>[La situazione di partenza]</h3>
+          <ul class="confronto__lista confronto__lista--meno">
+            <li>[Criticità o attività da migliorare 1]</li><li>[Criticità o attività da migliorare 2]</li><li>[Criticità o attività da migliorare 3]</li><li>[Criticità o attività da migliorare 4]</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 11 DOMANDE FREQUENTI -->
-  <section class="ol-fascia ol-fascia--notte">
+  <!-- 10 IL PASSAGGIO: DOMANDE -->
+  <section class="ol-fascia ol-fascia--bianco">
     <div class="ol-fascia__inner faq-griglia">
       <div class="intestazione">
-        <span class="occhiello anim-su">Domande frequenti</span>
-        <h2 class="titolo-xl anim-titolo">Il passaggio a OrisDent, passo dopo passo</h2>
+        <h2 class="titolo-xl anim-titolo">Il passaggio a OrisDent, passo dopo <em>passo</em></h2>
       </div>
       <div class="faq" data-faq>
-        <details class="faq__voce anim-su" open><summary>Quali dati posso trasferire dal mio attuale gestionale?<span class="faq__segno" aria-hidden="true"></span></summary><div class="faq__risposta"><p>[Risposta da validare: dati importabili, formati, compatibilità con il gestionale di partenza ed eventuali limiti.]</p></div></details>
+        <details class="faq__voce anim-su"><summary>Quali dati posso trasferire dal mio attuale gestionale?<span class="faq__segno" aria-hidden="true"></span></summary><div class="faq__risposta"><p>[Risposta da validare: dati importabili, formati, compatibilità con il gestionale di partenza ed eventuali limiti.]</p></div></details>
         <details class="faq__voce anim-su"><summary>Come viene organizzato il passaggio a OrisDent?<span class="faq__segno" aria-hidden="true"></span></summary><div class="faq__risposta"><p>[Risposta da validare: fasi della migrazione, preparazione, verifiche e persone che accompagnano lo studio.]</p></div></details>
         <details class="faq__voce anim-su"><summary>Quanto tempo richiede il passaggio e come viene gestita la continuità dello studio?<span class="faq__segno" aria-hidden="true"></span></summary><div class="faq__risposta"><p>[Risposta da validare: tempi indicativi, pianificazione e gestione dell’operatività durante il passaggio.]</p></div></details>
         <details class="faq__voce anim-su"><summary>Chi prepara il mio staff a usare la piattaforma?<span class="faq__segno" aria-hidden="true"></span></summary><div class="faq__risposta"><p>[Risposta da validare: onboarding, formazione iniziale, Academy e modalità di accompagnamento del team.]</p></div></details>
@@ -218,16 +239,15 @@
     </div>
   </section>
 
-  <!-- 12 IL PASSAGGIO -->
-  <section class="ol-fascia ol-fascia--bianco">
+  <!-- 11 STAI CAMBIANDO GESTIONALE -->
+  <section class="ol-fascia ol-fascia--nebbia">
     <div class="ol-fascia__inner passaggio">
       <span class="passaggio__ic tessera tessera--xl"><i data-ic="migrazione"></i></span>
       <div>
-        <span class="occhiello anim-su">Il passaggio</span>
         <h2 class="titolo-xl anim-titolo">Stai cambiando gestionale?</h2>
         <p class="ol-lead anim-su">Dati da trasferire, preparazione del team e avvio: esplora i passaggi da valutare insieme.</p>
       </div>
-      <div class="anim-su"><a class="ol-btn ol-btn--primario" href="#" data-todo>Scopri il percorso di migrazione <i aria-hidden="true">↗</i></a></div>
+      <div class="anim-su"><a class="ol-btn ol-btn--secondario" href="#" data-todo>Scopri il percorso di migrazione <i aria-hidden="true">↗</i></a></div>
     </div>
   </section>
 
@@ -235,11 +255,10 @@
   <section class="ol-fascia ol-fascia--notte cta-ricca" id="demo">
     <div class="ol-fascia__inner cta-ricca__inner">
       <div>
-        <span class="occhiello anim-su">Parliamone</span>
         <h2 class="titolo-xl anim-titolo">Partiamo dalle esigenze del tuo <em>studio.</em></h2>
-        <p class="ol-lead anim-su">Ascoltiamo i tuoi bisogni, esploriamo insieme i tuoi flussi di lavoro e valutiamo se OrisDent è adatto a te e in quale configurazione. Un confronto per aiutarti a scegliere, senza pressioni.</p>
+        <p class="ol-lead anim-su">In una demo di 45 minuti ascoltiamo i tuoi bisogni, esploriamo insieme i tuoi flussi di lavoro e valutiamo se OrisDent è adatto a te e in quale configurazione. Un confronto per aiutarti a scegliere, senza pressioni.</p>
       </div>
-      <div class="anim-su"><a class="ol-btn ol-btn--primario ol-btn--su-scuro btn-lg" href="#" data-todo>Parliamo del tuo studio <i aria-hidden="true">↗</i></a></div>
+      <div class="cta-ricca__azioni anim-su"><a class="ol-btn ol-btn--primario ol-btn--su-scuro btn-lg" href="#" data-todo>Parliamo del tuo studio <i aria-hidden="true">↗</i></a></div>
     </div>
   </section>
 
