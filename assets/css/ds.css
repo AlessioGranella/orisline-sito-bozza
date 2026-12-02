@@ -179,8 +179,8 @@ a  { color: var(--ol-blu); text-underline-offset: 3px; }
 .ol-btn--primario.ol-btn--su-scuro { background: var(--ol-cta-dark); color: var(--ol-cta-dark-fg); }
 .ol-btn--primario.ol-btn--su-scuro i { background: var(--ol-notte); color: var(--ol-bianco); }
 .ol-btn--primario.ol-btn--su-scuro:hover { background: var(--ol-giallo-400); }
-.ol-btn--secondario { background: var(--ol-bianco); color: var(--ol-fg); box-shadow: inset 0 0 0 1px var(--ol-border); }
-.ol-btn--secondario:hover { box-shadow: inset 0 0 0 1px var(--ol-notte-300); }
+.ol-btn--secondario { background: transparent; color: var(--ol-notte); box-shadow: inset 0 0 0 1.5px var(--ol-notte); }
+.ol-btn--secondario:hover { background: var(--ol-notte); color: var(--ol-bianco); box-shadow: inset 0 0 0 1.5px var(--ol-notte); }
 .ol-btn--secondario.ol-btn--su-scuro { background: transparent; color: var(--ol-on-dark); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
 .ol-btn:focus-visible { outline: 2px solid var(--ol-focus); outline-offset: 3px; }
 
