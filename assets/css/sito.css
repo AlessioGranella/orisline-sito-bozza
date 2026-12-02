@@ -1187,3 +1187,8 @@ h1 { text-wrap: balance; }
 .se-lista li:first-child { border-top: 1px solid var(--ol-linea); }
 .se-lista li::before { content: ""; width: 18px; height: 7px; margin-top: 10px; border-radius: 4px; background: var(--ol-giallo); transform: rotate(-45deg); }
 @media (max-width: 960px) { .fa-per-te { grid-template-columns: 1fr; } }
+
+/* Parola chiave nei titoli: niente evidenziatore giallo. Regola del brand book: blu su chiaro, giallo su scuro */
+:is(.hero__testo h1, .titolo-xl, .testa-pagina h1) em { color: var(--ol-blu); white-space: normal; }
+:is(.hero__testo h1, .titolo-xl, .testa-pagina h1) em::after { display: none !important; }
+.ol-fascia--notte .titolo-xl em, .testa-pagina--notte h1 em, .video-banda__t em { color: var(--ol-giallo); }
