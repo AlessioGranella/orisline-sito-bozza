@@ -287,6 +287,16 @@
     ScrollTrigger.create({ trigger: box, start: 'top 70%', once: true, onEnter: () => animaVista($('[role="tabpanel"]:not([hidden])', box)) });
   });
 
+  /* -------------------------------------------------------- Carosello */
+  $$('[data-carosello]').forEach(c => {
+    const tr = $('.carosello__traccia', c), prec = $('[data-prec]', c), succ = $('[data-succ]', c);
+    const passo = () => { const s = $('.storia', tr); return s ? s.offsetWidth + 20 : tr.clientWidth; };
+    const stato = () => { prec.disabled = tr.scrollLeft < 4; succ.disabled = tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 4; };
+    prec.addEventListener('click', () => tr.scrollBy({ left: -passo(), behavior: RIDOTTO ? 'auto' : 'smooth' }));
+    succ.addEventListener('click', () => tr.scrollBy({ left: passo(), behavior: RIDOTTO ? 'auto' : 'smooth' }));
+    tr.addEventListener('scroll', stato, { passive: true }); addEventListener('resize', stato); stato();
+  });
+
   /* --------------------------------------------------- Nastro clienti */
   $$('[data-nastro]').forEach(n => {
     const tr = $('.nastro__traccia', n);

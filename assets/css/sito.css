@@ -978,3 +978,91 @@ h1 { text-wrap: balance; }
 .testa-pagina--notte .briciole [aria-current] { color: #fff; }
 .testa-pagina--notte .occhiello { color: var(--ol-on-dark-muted); }
 .pagina-perchi .percorsi-fascia__inner { padding-top: clamp(48px, 6vw, 80px); }
+
+/* =====================================================================
+   V3 — HOME DAL WIREFRAME «CONCEPT» (dicembre 2026)
+   ===================================================================== */
+
+/* Scelto da */
+.pagina-home .clienti { padding: 8px 0 0; background: var(--ol-nebbia); border: 0; }
+.pagina-home .clienti__t { max-width: var(--ol-container); margin: 0 auto; padding: 24px var(--ol-gutter) 16px; text-align: left; text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; font-weight: 500; color: var(--ol-ardesia); }
+.pagina-home .nastro { border: 0; padding: 0 0 28px; margin: 0; }
+.pagina-home .nastro__traccia span { background: var(--ol-bianco); height: 52px; padding: 0 28px; font-size: .9375rem; font-weight: 600; letter-spacing: -.01em; color: var(--ol-notte-300); }
+
+/* Video animazione: fascia a tutta larghezza, testo centrato */
+.video-banda { position: relative; isolation: isolate; overflow: hidden; background: var(--ol-notte); min-height: min(92vh, 820px); display: grid; place-items: center; padding: clamp(96px, 12vw, 160px) var(--ol-gutter); text-align: center; }
+.video-banda__fondo { position: absolute; inset: 0; z-index: -1; }
+.video-banda__fondo img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .22; transform: scale(1.06); }
+.js .video-banda__fondo img { animation: vb-zoom 24s ease-in-out infinite alternate; }
+@keyframes vb-zoom { from { transform: scale(1.06) translateX(0); } to { transform: scale(1.16) translateX(-2%); } }
+.video-banda__inner { max-width: 980px; display: grid; gap: 28px; justify-items: center; }
+.video-banda__t { margin: 0; color: #fff; font-size: clamp(2rem, 2.6vw + 1rem, 3.5rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; }
+.video-banda__t em { font-style: normal; color: var(--ol-giallo); }
+.video-banda .ol-lead { color: var(--ol-on-dark-muted); max-width: 62ch; margin: 0; }
+.video-banda__nota { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border-radius: 999px;
+  background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); color: var(--ol-on-dark-muted); font-size: .8125rem; white-space: nowrap; }
+.video-banda__nota span { width: 22px; height: 22px; border-radius: 50%; background: var(--ol-giallo); position: relative; }
+.video-banda__nota span::after { content: ""; position: absolute; left: 8px; top: 6px; border-left: 8px solid var(--ol-notte); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+@media (prefers-reduced-motion: reduce) { .video-banda__fondo img { animation: none !important; } }
+
+/* Intestazioni: titolo e testo uno sotto l'altro */
+.pagina-home .intestazione { max-width: 760px; }
+.pagina-home .intestazione .ol-lead { margin: 20px 0 0; }
+
+/* Soluzioni: due schede uguali */
+.soluzioni { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.soluzione { position: relative; display: flex; flex-direction: column; overflow: hidden; min-height: 600px; border-radius: var(--ol-radius-lg); background: var(--ol-bianco); box-shadow: inset 0 0 0 1px var(--ol-linea);
+  text-decoration: none; transition: transform .5s var(--ease); }
+.soluzione:hover { transform: translateY(-6px); }
+.soluzione__testo { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: clamp(28px, 3.5vw, 48px) clamp(28px, 3.5vw, 48px) 0; }
+.soluzione__t { font-size: clamp(1.75rem, 1vw + 1.1rem, 2.375rem); font-weight: 600; letter-spacing: var(--ol-ls-title); color: var(--ol-notte); line-height: 1.05; }
+.soluzione__d { font-size: 1rem; color: var(--ol-ardesia); max-width: 46ch; }
+.soluzione .cta-tonda { margin-top: 4px; padding-top: 4px; }
+.soluzione:hover .cta-tonda::before { transform: rotate(45deg); }
+.soluzione:not(.soluzione--notte) .cta-tonda::before { background: var(--ol-giallo); color: var(--ol-notte); }
+.soluzione--notte { background: var(--ol-notte); box-shadow: none; }
+.soluzione--notte .soluzione__t, .soluzione--notte .cta-tonda { color: #fff; }
+.soluzione--notte .soluzione__d { color: var(--ol-on-dark-muted); }
+.soluzione__anteprima { position: relative; display: block; margin: 40px 0 0 clamp(28px, 3.5vw, 48px); flex: 1; pointer-events: none; }
+.soluzione__anteprima > .ui, .soluzione__anteprima > .uim { width: 150%; box-shadow: 0 30px 70px rgba(0,0,0,.3); }
+.soluzione__anteprima--lavori { margin-right: clamp(28px, 3.5vw, 48px); padding-bottom: clamp(28px, 3.5vw, 48px); display: flex; align-items: flex-end; }
+.soluzione__anteprima--lavori .lavori { margin: 0; }
+@media (max-width: 960px) { .soluzioni { grid-template-columns: 1fr; } .soluzione { min-height: 0; } .soluzione--notte .soluzione__anteprima { height: 300px; } }
+
+/* Accompagnamento + fascia di fiducia */
+.accompagna .percorso { margin-top: 8px; }
+.fiducia { background: var(--ol-blu-50); border-top: 1px solid var(--ol-blu-100); border-bottom: 1px solid var(--ol-blu-100); }
+.fiducia__lista { list-style: none; margin: 0 auto; padding: 22px var(--ol-gutter); max-width: var(--ol-container); display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; }
+.fiducia__lista li { display: inline-flex; align-items: center; gap: 12px; font-size: 1.0625rem; color: var(--ol-notte); }
+.fiducia__lista li::before { content: ""; width: 16px; height: 6px; border-radius: 3px; background: var(--ol-giallo); transform: rotate(-45deg); flex: none; }
+
+/* Tab su fondo chiaro */
+.ol-fascia--nebbia .schede-tab__lista { background: var(--ol-bianco); }
+
+/* Storie: carosello */
+.carosello__comandi { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin: -12px 0 20px; }
+.carosello__conta { font-size: .75rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ol-ardesia); margin-right: 8px; }
+.carosello__freccia { all: unset; cursor: pointer; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ol-linea); color: var(--ol-notte); font-size: 1.1rem; transition: background-color .25s, color .25s, box-shadow .25s; }
+.carosello__freccia:hover:not(:disabled) { background: var(--ol-notte); color: #fff; box-shadow: none; }
+.carosello__freccia:disabled { opacity: .35; cursor: default; }
+.carosello__freccia:focus-visible { outline: 2px solid var(--ol-focus); outline-offset: 2px; }
+.carosello__traccia { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 40px) / 3.25); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.carosello__traccia::-webkit-scrollbar { display: none; }
+.carosello__traccia:focus-visible { outline: 2px solid var(--ol-focus); outline-offset: 4px; }
+.carosello .storia { scroll-snap-align: start; }
+.carosello .storia__video { aspect-ratio: 16 / 11; }
+.carosello .storia__corpo { padding: 22px 24px 26px; }
+.carosello .storia h3 { font-size: 1.1875rem; }
+@media (max-width: 1100px) { .carosello__traccia { grid-auto-columns: calc((100% - 20px) / 2.2); } }
+@media (max-width: 640px) { .carosello__traccia { grid-auto-columns: 84%; } }
+
+/* CTA finale: un solo pulsante, centrato in verticale */
+.pagina-home .cta-ricca__inner { align-items: center; }
+
+/* V3: anteprime a altezza fissa, le due schede restano uguali */
+.soluzione { min-height: 0; }
+.soluzione__anteprima { flex: none; height: 320px; overflow: visible; }
+.soluzione--notte .soluzione__anteprima > .ui, .soluzione--notte .soluzione__anteprima > .uim { position: absolute; left: 0; top: 0; width: 760px; }
+.soluzione__anteprima--lavori { height: auto; min-height: 320px; margin-top: auto; padding-top: 40px; }
+#soluzioni > .ol-fascia__inner { padding-bottom: 0; }
+@media (max-width: 960px) { .soluzione__anteprima { height: 260px; } .soluzione--notte .soluzione__anteprima > .ui { width: 640px; } .soluzione__anteprima--lavori { min-height: 0; height: auto; } }
