@@ -8,7 +8,7 @@
   const RIDOTTO = TEST || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DESKTOP = () => matchMedia('(min-width: 1201px)').matches;
   const $ = (s, c = document) => c.querySelector(s);
-  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const $$ = (s, c = document) => c ? [...c.querySelectorAll(s)] : [];
   const g = window.gsap;
   if (!g) { document.documentElement.classList.remove('js'); return; }
   g.registerPlugin(ScrollTrigger);
@@ -227,6 +227,11 @@
     const scena = $('.hero .palco');
     if (!scena) return;
     const ui = $('.ui, .uim', scena);
+    if (!ui) { // hero con foto o schermata: animo solo le notifiche
+      g.fromTo($$('.ol-notifica', scena), { y: 30, opacity: 0, scale: .94 }, { y: 0, opacity: 1, scale: 1, duration: 1.1, ease: 'expo.out', stagger: .22, delay: .6 });
+      $$('.ol-notifica', scena).forEach((n, i) => g.to(n, { y: i ? 8 : -8, duration: 3.4 + i, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 3 }));
+      return;
+    }
     const tl = g.timeline({ delay: .25 });
     tl.fromTo(ui, { y: 70, opacity: 0, scale: .97 }, { y: 0, opacity: 1, scale: 1, duration: 1.5, ease: 'expo.out' })
       .fromTo($$('.ui__lato, .ui__testa, .k, .uim > *', ui), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: 'expo.out', stagger: .05 }, '-=1.1')
