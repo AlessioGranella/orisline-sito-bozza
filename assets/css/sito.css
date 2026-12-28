@@ -1195,3 +1195,32 @@ h1 { text-wrap: balance; }
 
 /* Tab: niente linea gialla sotto la voce attiva */
 .schede-tab__lista button[aria-selected="true"]::after { display: none !important; }
+
+/* =====================================================================
+   V3 — PAGINE «PER CHI» (Piccoli studi, Studi in crescita, Aperture o subentri, Laboratori)
+   ===================================================================== */
+.pagina-perchi .azioni-sotto { justify-content: flex-start; }
+
+/* Link dentro le risposte FAQ */
+.faq__risposta p a { color: var(--ol-blu-600); text-decoration: underline; text-underline-offset: 3px; }
+.faq__risposta p:has(+ .link-freccia) { padding-bottom: 12px; }
+.faq__risposta > .link-freccia { margin-bottom: 24px; }
+
+/* Aperture o subentri: due colonne di problemi, ognuna con più righe */
+.dolori--colonne { align-items: start; }
+.dolori--colonne .dolore { grid-template-columns: 48px 1fr; }
+.dolori--colonne .dolore h3 { margin-bottom: 14px; }
+.dolori--colonne .dolore p + p { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--ol-linea); }
+
+/* Aperture o subentri: due schede di approfondimento sotto le tab */
+.approfondimenti { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 56px; margin-top: clamp(40px, 5vw, 64px); }
+.approfondimento { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-top: 24px; border-top: 1px solid var(--ol-notte-200); }
+.approfondimento h3 { margin: 0; font-size: 1.25rem; }
+@media (max-width: 800px) { .approfondimenti { grid-template-columns: 1fr; } }
+
+/* Laboratori: nota sotto i tre step */
+.nota-sotto { margin: 28px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 1rem; color: var(--ol-ardesia); }
+
+/* Video della storia senza foto: segnaposto */
+.caso__video--vuoto { background: var(--ol-blu-50); }
+.caso__video--vuoto .storia__nota { position: absolute; left: 20px; bottom: 18px; font-size: .8125rem; color: var(--ol-ardesia); }

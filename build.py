@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
-PAGINE = {"index.html": "home", "per-chi.html": "perchi", "orisdent.html": "soluzioni", "piccoli-studi.html": "perchi", "dentia.html": "soluzioni"}
+PAGINE = {"index.html": "home", "per-chi.html": "perchi", "orisdent.html": "soluzioni", "piccoli-studi.html": "perchi", "dentia.html": "soluzioni", "studi-in-crescita.html": "perchi", "aperture-subentri.html": "perchi", "laboratori.html": "perchi"}
 
 # Icone a tratto, griglia 24. Ogni icona ha la linea gialla a 45° del marchio come accento.
 ICONE = {
