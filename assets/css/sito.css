@@ -1224,3 +1224,100 @@ h1 { text-wrap: balance; }
 /* Video della storia senza foto: segnaposto */
 .caso__video--vuoto { background: var(--ol-blu-50); }
 .caso__video--vuoto .storia__nota { position: absolute; left: 20px; bottom: 18px; font-size: .8125rem; color: var(--ol-ardesia); }
+
+/* =====================================================================
+   V3 — SOLUZIONI E FUNZIONALITÀ (OrisDent Q, OrisDent Air, 5 aree funzionali, OrisLab)
+   ===================================================================== */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Aree funzionali: schede delle funzioni con varianti e piani */
+.funzioni { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.funzione { display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 3vw, 36px); border-radius: var(--ol-radius-lg); background: var(--ol-bianco); box-shadow: inset 0 0 0 1px var(--ol-linea); }
+.ol-fascia--nebbia .funzione { box-shadow: none; }
+.funzione__testa { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.funzione h3 { margin: 0; font-size: 1.3125rem; }
+.funzione > p { margin: 0; font-size: 1rem; }
+.funzione__tipo { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 999px; background: var(--ol-blu-50); color: var(--ol-blu-700); font-size: .6875rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.funzione__tipo--servizio { background: var(--ol-giallo-100); color: var(--ol-giallo-800); }
+.funzione__disp { margin: auto 0 0; padding-top: 16px; border-top: 1px solid var(--ol-linea); display: grid; grid-template-columns: auto 1fr; gap: 12px 20px; align-items: center; }
+.funzione__disp dt { font-size: .8125rem; font-weight: 500; color: var(--ol-ardesia); }
+.funzione__disp dd { margin: 0; }
+.var-lista, .piani-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.var { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; font-size: .8125rem; font-weight: 500; }
+.var--si { background: var(--ol-notte); color: #fff; }
+.var--si span[aria-hidden] { color: var(--ol-giallo); }
+.var--no { box-shadow: inset 0 0 0 1px var(--ol-linea); color: var(--ol-ardesia); }
+.var__nota { font-weight: 400; }
+.piani-lista li { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--ol-nebbia); color: var(--ol-notte); font-size: .8125rem; }
+.ol-fascia--nebbia .piani-lista li { background: var(--ol-blu-50); }
+.funzione > .link-freccia { align-self: flex-start; }
+@media (max-width: 860px) { .funzioni { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .funzione__disp { grid-template-columns: 1fr; gap: 8px; } }
+
+/* Nota sotto l'hero (Materiali e documenti) */
+.nota-area { padding-block: 24px; border-top: 1px solid var(--ol-linea); border-bottom: 1px solid var(--ol-linea); }
+.nota-area p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 1rem; color: var(--ol-ardesia); }
+
+/* Fascia di link alle altre soluzioni */
+.fascia-link .ol-fascia__inner { padding-block: clamp(32px, 4vw, 48px); }
+.azioni-riga { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Configurazione: titolo e pulsante sulla stessa riga */
+.configurazione { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
+
+/* Passaggi numerati su tre colonne o in una sola */
+.dettagli--tre { grid-template-columns: repeat(3, 1fr); gap: 0 40px; }
+.dettagli--uno { grid-template-columns: 1fr; max-width: 900px; }
+@media (max-width: 1000px) { .dettagli--tre { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .dettagli--tre { grid-template-columns: 1fr; } }
+.dolore .da-validare { margin-top: 10px !important; }
+.ol-fascia__inner > .da-validare { margin-top: 24px !important; }
+
+/* Approfondimento con testo e schermata (Business Monitor, Maia) */
+.vista--approfondimento { align-items: start; }
+.vista--approfondimento .vista__testo .titolo-m { max-width: 28ch; }
+.domande { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; }
+.domande li { position: relative; padding: 14px 0 14px 32px; border-top: 1px solid var(--ol-linea); font-size: 1.0625rem; color: var(--ol-notte); }
+.domande li:last-child { border-bottom: 1px solid var(--ol-linea); }
+.domande li::before { content: ""; position: absolute; left: 2px; top: 23px; width: 16px; height: 6px; border-radius: 3px; background: var(--ol-giallo); transform: rotate(-45deg); }
+@media (max-width: 900px) { .vista--approfondimento { grid-template-columns: 1fr; } }
+
+/* Fa per te se: riga con link */
+.se-lista--link li { grid-template-columns: 28px 1fr auto; align-items: start; gap: 12px 24px; }
+.se-lista--link li > span { font-size: 1.0625rem; }
+.se-lista--link .link-freccia { margin-top: 2px; white-space: nowrap; font-size: .9375rem; }
+@media (max-width: 700px) { .se-lista--link li { grid-template-columns: 28px 1fr; } .se-lista--link .link-freccia { grid-column: 2; } }
+.altra-variante { display: grid; gap: 16px; justify-items: start; }
+.altra-variante p { margin: 0; font-size: 1rem; color: var(--ol-ardesia); max-width: 56ch; }
+
+/* Hero di OrisDent Q: didascalia sotto la schermata */
+.hero__q { margin: 0; }
+.hero__q figcaption { margin-top: 12px; font-size: .8125rem; color: var(--ol-ardesia); text-align: center; }
+
+/* Mockup Maia: domanda e risposta */
+.chat__dom { align-self: flex-end; max-width: 78%; margin: 0; padding: calc(var(--u) * 1.6) calc(var(--u) * 2); border-radius: calc(var(--u) * 1.6) calc(var(--u) * 1.6) calc(var(--u) * .4) calc(var(--u) * 1.6); background: var(--ol-notte); color: #fff; font-size: 1em; line-height: 1.4; }
+.chat__risp { display: flex; flex-direction: column; gap: calc(var(--u) * 1.4); flex: 1; }
+.chat__t { margin: 0; color: var(--ink); line-height: 1.45; }
+.chat__t em { font-style: normal; color: var(--ol-blu-600); font-weight: 500; }
+.barre--due { gap: 1.5%; }
+.barre--due span:nth-child(even) { margin-right: 5%; }
+.barre__mesi--quattro { gap: 5%; }
+
+/* OrisLab */
+.passo-n { color: var(--ol-blu-600); font-weight: 500; }
+.area--statica:hover { transform: none; background: var(--ol-nebbia); }
+.ol-fascia--nebbia .area--statica, .ol-fascia--nebbia .area--statica:hover { background: var(--ol-bianco); }
+.prodotto--statico:hover { transform: none; }
+.presto { display: inline-flex; align-items: center; height: 24px; margin-left: 10px; padding: 0 10px; border-radius: 999px; background: var(--ol-giallo); color: var(--ol-notte); font-size: .6875rem; letter-spacing: .1em; vertical-align: 1px; }
+.servizi--tre { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) { .servizi--tre { grid-template-columns: 1fr; } }
+.tabella--confronto td.tabella__con { color: var(--ol-notte); font-weight: 500; background: var(--ol-blu-50); }
+.tabella--confronto thead th.tabella__con { background: var(--ol-blu-50); }
+.caso__citazione { margin: 0; padding-left: 20px; border-left: 3px solid var(--ol-giallo); font-size: 1.25rem; color: var(--ol-notte); }
+.cure .riga > .dente-n { flex: none; }
+.nota-area p { display: block; max-width: 900px; line-height: 1.7; }
+.nota-area .link-freccia { display: inline-flex; margin: 0 4px; }
+.pagina-orislab .azioni-sotto { justify-content: flex-start; }
+.hero__q .ui-wrap { margin: 0; }
+.uim--libero { aspect-ratio: auto; }
+.var--no { display: inline-block; height: auto; padding: 6px 12px; line-height: 1.35; }
