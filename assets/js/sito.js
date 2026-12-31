@@ -299,6 +299,52 @@
     ScrollTrigger.create({ trigger: v, start: 'top 62%', end: 'bottom 38%', onToggle: (s) => v.classList.toggle('is-on', s.isActive || (i === tutte.length - 1 && s.progress === 1)) });
   });
 
+  /* ------------------------------------------- Piani: confronta i piani */
+  $$('[data-listino-apri]').forEach(b => {
+    const box = $('#' + b.getAttribute('aria-controls')), testo = $('[data-listino-testo]', b);
+    b.addEventListener('click', () => {
+      const apri = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', apri); box.hidden = !apri;
+      testo.textContent = apri ? 'Riduci il confronto' : 'Confronta i piani';
+      if (apri && !RIDOTTO) g.fromTo($$('tbody tr', box), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: 'expo.out', stagger: .05 });
+      ScrollTrigger.refresh();
+    });
+  });
+
+  /* ------------------------------------------- Demo: modulo (prototipo) */
+  $$('[data-modulo]').forEach(f => {
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let primo = null;
+      $$('[required]', f).forEach(c => {
+        const ok = c.type === 'checkbox' ? c.checked : c.value.trim() !== '' && (c.type !== 'email' || /.+@.+\..+/.test(c.value));
+        c.setAttribute('aria-invalid', !ok); if (!ok && !primo) primo = c;
+      });
+      if (primo) { primo.focus(); return; }
+      $('.modulo__ok', f).hidden = false; $('.modulo__invia', f).disabled = true;
+    });
+  });
+
+  /* ------------------------------------------- Blog: categorie e ricerca */
+  $$('[data-blog]').forEach(b => {
+    const art = $$('.articolo', b), filtri = $$('[data-filtro]', b), campo = $('#blog-cerca', b), conta = $('[data-blog-conta]', b), vuoto = $('[data-blog-vuoto]', b);
+    let cat = 'tutti';
+    const applica = () => {
+      const q = (campo.value || '').trim().toLowerCase(); let n = 0;
+      art.forEach(a => { const ok = (cat === 'tutti' || a.dataset.pillar === cat) && (!q || a.textContent.toLowerCase().includes(q)); a.hidden = !ok; if (ok) n++; });
+      conta.textContent = n + (n === 1 ? ' articolo' : ' articoli'); vuoto.hidden = n > 0;
+      ScrollTrigger.refresh();
+    };
+    filtri.forEach(f => f.addEventListener('click', () => { cat = f.dataset.filtro; filtri.forEach(x => x.setAttribute('aria-pressed', x === f)); applica(); }));
+    $('[data-blog-cerca]', b).addEventListener('submit', (e) => { e.preventDefault(); applica(); });
+    campo.addEventListener('input', applica);
+  });
+
+  /* ------------------------------------------- FAQ: argomento attivo */
+  { const link = $$('.argomenti a');
+    link.forEach(a => { const s = $(a.getAttribute('href')); if (s) ScrollTrigger.create({ trigger: s, start: 'top 40%', end: 'bottom 40%', onToggle: (st) => { if (st.isActive) link.forEach(x => x.setAttribute('aria-current', x === a)); } }); });
+  }
+
   /* -------------------------------------------------------- Carosello */
   $$('[data-carosello]').forEach(c => {
     const tr = $('.carosello__traccia', c), prec = $('[data-prec]', c), succ = $('[data-succ]', c);

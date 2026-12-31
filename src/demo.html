@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it">
+<head>
+<!--@include _head.html-->
+<title>Demo gratuita — Orisline</title>
+<meta name="description" content="Prenota la demo gratuita di Orisline: 45 minuti, online o in studio, per capire come lavorare meglio con OrisDent o OrisLab.">
+</head>
+<body class="pagina-demo pagina-v3">
+<!--@include _header.html-->
+
+<main id="contenuto">
+
+  <!-- 01 HERO CON MODULO -->
+  <section class="hero hero--modulo" id="demo">
+    <div class="contenitore hero__griglia">
+      <div class="hero__testo">
+        <nav class="briciole anim-su" aria-label="Percorso"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Demo</span></nav>
+        <p class="demo__dati anim-su"><span>Gratuita</span><span>45 minuti</span><span>Online o in studio</span></p>
+        <h1 class="anim-titolo">45 minuti per capire<br><em>come lavorare meglio.</em></h1>
+        <p class="ol-lead anim-su">Ci racconti come lavori oggi. Ti mostriamo come OrisDent o OrisLab possono aiutarti a ridurre i passaggi manuali, organizzare le attività, avere più controllo e liberare spazio per l’attività più importante: la cura dei pazienti.</p>
+        <p class="demo__nota anim-su">Nessun impegno d’acquisto. Una proposta chiara su cosa è incluso e cosa no.</p>
+      </div>
+      <form class="modulo anim-scheda" action="#" data-modulo novalidate>
+        <h2 class="modulo__t">Riserva il tuo spazio</h2>
+        <p class="modulo__sub">Lascia i tuoi recapiti: ti contattiamo per concordare giorno e orario.</p>
+        <div class="modulo__griglia">
+          <label class="campo"><span>Nome</span><input name="nome" autocomplete="given-name" required></label>
+          <label class="campo"><span>Cognome</span><input name="cognome" autocomplete="family-name" required></label>
+          <label class="campo"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+          <label class="campo"><span>Studio o laboratorio</span><select name="tipo" required><option value="">Seleziona</option><option>Studio dentistico</option><option>Laboratorio odontotecnico</option></select></label>
+          <label class="campo campo--pieno"><span>Numero di professionisti che lavorano in studio</span><input name="professionisti" type="number" min="1" inputmode="numeric"></label>
+          <label class="campo campo--pieno"><span>Telefono</span><input name="telefono" type="tel" autocomplete="tel"></label>
+        </div>
+        <label class="spunta"><input type="checkbox" name="privacy" required><span>Accetto la <a href="#" data-todo>privacy policy</a>.</span></label>
+        <label class="spunta"><input type="checkbox" name="info"><span>Accetto di ricevere informazioni <small>(facoltativo)</small>.</span></label>
+        <button class="ol-btn ol-btn--primario modulo__invia" type="submit">Demo gratuita: prenota <i aria-hidden="true">↗</i></button>
+        <p class="modulo__ok" role="status" hidden>Grazie, richiesta ricevuta. Ti contattiamo a breve per fissare giorno e orario. <span class="da-validare">Prototipo: il modulo non invia dati.</span></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 02 COSA SCOPRIRAI -->
+  <section class="ol-fascia ol-fascia--nebbia">
+    <div class="ol-fascia__inner">
+      <div class="intestazione intestazione--piena">
+        <h2 class="titolo-xl anim-titolo">Cosa scoprirai <em>nella demo</em></h2>
+      </div>
+      <div class="griglia-3">
+        <article class="sfida anim-scheda"><span class="tessera"><i data-ic="agenda"></i></span><h3>Come la piattaforma ti aiuta nel lavoro quotidiano</h3><p>Partiamo da un’attività che vuoi migliorare, dall’agenda alle commesse, e vediamo come gestirla con OrisDent o OrisLab.</p></article>
+        <article class="sfida anim-scheda"><span class="tessera"><i data-ic="euro"></i></span><h3>Funzioni, alternative e costi</h3><p>Valutiamo le funzioni utili al tuo lavoro e chiariamo cosa è incluso nella proposta e quali servizi si pagano a parte.</p></article>
+        <article class="sfida anim-scheda"><span class="tessera"><i data-ic="supporto"></i></span><h3>Servizi di supporto</h3><p>Affrontiamo le tematiche relative ad attivazione, formazione e supporto. Se hai bisogno di cambiare gestionale, valutiamo anche quali dati trasferire e come organizzare il passaggio.</p></article>
+      </div>
+      <div class="partecipa anim-su">
+        <span class="tessera"><i data-ic="gruppo"></i></span>
+        <h3>Chi può partecipare</h3>
+        <p>Puoi partecipare con la segreteria, la coordinatrice, i soci, gli odontotecnici e i collaboratori esterni. È un’occasione per raccogliere le domande e le esigenze di chi userà la piattaforma.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!--@include _footer.html-->
+</body>
+</html>
