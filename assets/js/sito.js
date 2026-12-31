@@ -261,6 +261,7 @@
     if (denti.length) { g.fromTo(denti, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .5, stagger: .012, ease: 'power2.out' }); [[3,'t-blu'],[6,'t-giallo'],[13,'t-blu'],[19,'t-notte'],[22,'t-blu'],[29,'t-giallo']].forEach(([i, c], k) => setTimeout(() => denti[i] && denti[i].classList.add(c), 600 + k * 140)); }
     $$('.riga', pan).forEach((r, i) => g.fromTo(r, { x: 20, opacity: 0 }, { x: 0, opacity: 1, duration: .7, ease: 'expo.out', delay: .3 + i * .1 }));
     $$('.promemoria li', pan).forEach((li, i) => g.fromTo(li, { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: .7, ease: 'expo.out', delay: i * .12 }));
+    $$('.voce', pan).forEach((li, i) => g.fromTo(li, { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: .6, ease: 'expo.out', delay: .05 + i * .06 }));
     $$('.punti li', pan).forEach((li, i) => g.fromTo(li, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'expo.out', delay: .1 + i * .08 }));
   };
 
@@ -292,10 +293,16 @@
     ScrollTrigger.create({ trigger: box, start: 'top 70%', once: true, onEnter: () => animaVista($('[role="tabpanel"]:not([hidden])', box)) });
   });
 
+  /* ------------------------------------- «Fa per te se…» a scorrimento */
+  $$('[data-scorri] .scorri__voce').forEach((v, i, tutte) => {
+    if (RIDOTTO) { v.classList.add('is-on'); return; }
+    ScrollTrigger.create({ trigger: v, start: 'top 62%', end: 'bottom 38%', onToggle: (s) => v.classList.toggle('is-on', s.isActive || (i === tutte.length - 1 && s.progress === 1)) });
+  });
+
   /* -------------------------------------------------------- Carosello */
   $$('[data-carosello]').forEach(c => {
     const tr = $('.carosello__traccia', c), prec = $('[data-prec]', c), succ = $('[data-succ]', c);
-    const passo = () => { const s = $('.storia', tr); return s ? s.offsetWidth + 20 : tr.clientWidth; };
+    const passo = () => { const s = tr.firstElementChild; return s ? s.offsetWidth + parseFloat(getComputedStyle(tr).columnGap || 20) : tr.clientWidth; };
     const stato = () => { prec.disabled = tr.scrollLeft < 4; succ.disabled = tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 4; };
     prec.addEventListener('click', () => tr.scrollBy({ left: -passo(), behavior: RIDOTTO ? 'auto' : 'smooth' }));
     succ.addEventListener('click', () => tr.scrollBy({ left: passo(), behavior: RIDOTTO ? 'auto' : 'smooth' }));

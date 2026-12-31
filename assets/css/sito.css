@@ -1421,3 +1421,82 @@ h1 { text-wrap: balance; }
   .fiducia--colonne .fiducia__lista li > span:has(br) { white-space: nowrap; }
   .fiducia--colonne .fiducia__lista li { padding-right: 40px; }
 }
+
+/* =====================================================================
+   REVISIONE MARTINA 31/12 — pagine prodotto e servizi
+   ===================================================================== */
+/* Intestazione a tutta larghezza (lead su una riga, a capo deciso nel testo) */
+.intestazione--piena, .intestazione--piena .ol-lead { max-width: none !important; }
+.intestazione--piena .titolo-xl { text-wrap: pretty; }
+
+/* Monitor desktop: la dashboard vera dentro uno schermo da scrivania */
+.hero__monitor { padding: 0 0 8px; }
+.monitor { position: relative; padding-bottom: 13%; }
+.monitor__schermo { position: relative; padding: 1.4%; border-radius: 16px; background: var(--ol-notte); box-shadow: 0 30px 60px rgba(12,35,64,.18); }
+.monitor__schermo .ui-wrap { margin: 0; border-radius: 8px; overflow: hidden; }
+.monitor__schermo .ui { border-radius: 8px; }
+.monitor::before { content: ""; position: absolute; left: 50%; bottom: 2.2%; width: 14%; height: 11.5%; transform: translateX(-50%); background: linear-gradient(180deg, #c9cfd6, #e4e7eb); clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); }
+.monitor::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 32%; height: 2.6%; transform: translateX(-50%); border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, #e4e7eb, #c9cfd6); box-shadow: 0 10px 20px rgba(12,35,64,.12); }
+@media (min-width: 961px) { .hero--prodotto .hero__griglia:has(.hero__monitor) { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); } }
+
+/* Fascia gialla: inviti alla migrazione e «fa per te se…» */
+.ol-fascia--giallo { background: var(--ol-giallo); color: var(--ol-notte); }
+.ol-fascia--giallo .titolo-xl, .ol-fascia--giallo h3 { color: var(--ol-notte); }
+.ol-fascia--giallo .titolo-xl em { color: var(--ol-blu-800); }
+.ol-fascia--giallo .ol-lead, .ol-fascia--giallo p { color: var(--ol-notte-800); }
+.ol-fascia--giallo .tessera { background: rgba(255,255,255,.55); }
+.ol-fascia--giallo .ic .ln { stroke: var(--ol-notte); } .ol-fascia--giallo .ic .ac { stroke: #fff; }
+.ol-fascia--giallo .ol-btn--secondario { box-shadow: inset 0 0 0 1.5px var(--ol-notte); }
+.stai-cambiando .ol-fascia__inner { padding-block: clamp(36px, 4vw, 56px); }
+.stai-cambiando .titolo-xl { margin-bottom: 8px; }
+
+/* Schede Air / Q (al posto della tabella) */
+.schede-tab--varianti .schede-tab__lista button { display: inline-flex; align-items: center; gap: 10px; font-size: 1.0625rem; padding: 14px 26px; }
+.tab-ic .ic { width: 22px; height: 22px; }
+.schede-tab--varianti .schede-tab__lista button[aria-selected="true"] .ic .ln { stroke: #fff; }
+.variante { padding: clamp(24px, 3vw, 40px); border-radius: var(--ol-radius-lg); background: var(--ol-bianco); box-shadow: inset 0 0 0 1px var(--ol-linea); }
+.variante__testa { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; padding-bottom: 24px; margin-bottom: 8px; border-bottom: 2px solid var(--ol-notte); }
+.variante__testa h3 { margin: 2px 0 0; font-size: 1.625rem; }
+.variante__eti { font-size: .75rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ol-ardesia); }
+.voci { list-style: none; margin: 0; padding: 0; display: grid; }
+.voce { display: grid; grid-template-columns: minmax(160px, 22%) 1fr; gap: 8px 32px; padding: 18px 0; border-bottom: 1px solid var(--ol-linea); font-size: 1.0625rem; }
+.voce:last-child { border-bottom: 0; padding-bottom: 0; }
+.voce__k { font-weight: 500; color: var(--ol-notte); }
+.voce__v { color: var(--ol-ardesia); }
+.voce--chiave .voce__v { color: var(--ol-notte); font-weight: 500; }
+@media (max-width: 700px) { .variante__testa { grid-template-columns: auto 1fr; } .variante__testa .link-freccia { grid-column: 1 / -1; } .voce { grid-template-columns: 1fr; } }
+
+/* Galleria orizzontale dei servizi aggiuntivi (stesso carosello delle storie) */
+.carosello--servizi .carosello__traccia { grid-auto-columns: calc((100% - 48px) / 3.4); gap: 16px; padding: 2px 2px 6px; }
+.carosello--servizi .servizio { scroll-snap-align: start; min-height: 250px; }
+@media (max-width: 1100px) { .carosello--servizi .carosello__traccia { grid-auto-columns: calc((100% - 16px) / 2.2); } }
+@media (max-width: 640px) { .carosello--servizi .carosello__traccia { grid-auto-columns: 82%; } }
+
+/* «Fa per te se…»: scorrimento verticale, una condizione alla volta */
+.fa-per-te--scorri { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+.fa-per-te__lato { position: sticky; top: calc(var(--h-testata, 80px) + 48px); display: grid; gap: 8px; }
+.fa-per-te__lato .intestazione { margin-bottom: 24px; }
+.ol-fascia--giallo .altra-variante p { color: var(--ol-notte-800); }
+.scorri { list-style: none; margin: 0; padding: 4vh 0 10vh; display: grid; gap: clamp(48px, 9vh, 96px); }
+.scorri__voce { display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: start; opacity: .32; transform: translateX(0); transition: opacity .5s var(--ease), transform .6s var(--ease); }
+.scorri__voce.is-on { opacity: 1; transform: translateX(8px); }
+.scorri__n { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--ol-notte); color: var(--ol-giallo); font-weight: 600; font-size: 1rem; }
+.scorri__voce p { margin: 6px 0 0; font-size: clamp(1.25rem, 1vw + .9rem, 1.75rem); line-height: 1.3; font-weight: 500; color: var(--ol-notte) !important; text-wrap: pretty; }
+@media (max-width: 960px) { .fa-per-te--scorri { grid-template-columns: 1fr; } .fa-per-te__lato { position: static; } .scorri { padding: 0; gap: 32px; } .scorri__voce { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .scorri__voce { opacity: 1; transform: none; } }
+.andamento { display: flex; flex-direction: column; }
+.andamento .barre { flex: none; height: calc(var(--u) * 15); min-height: 0; }
+.uim:has(.andamento) .uim__kpi { display: none; }
+.uim:has(.andamento) { aspect-ratio: auto; }
+.uim:has(.andamento) ~ .nf-1 { bottom: -9%; left: -4%; }
+.andamento__scala { display: none; }
+/* MyEduco: video di esempio accanto al testo sul preventivo */
+.video-preventivo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px clamp(40px, 5vw, 80px); align-items: center; }
+.video-preventivo .caso__video { width: 100%; aspect-ratio: 16 / 9; }
+@media (max-width: 960px) { .video-preventivo { grid-template-columns: 1fr; } }
+/* OrisLab: flusso su fondo blu notte */
+.ol-fascia--notte .dettaglio { border-top-color: rgba(255,255,255,.16); }
+.ol-fascia--notte .dettaglio__n { background: var(--ol-giallo); box-shadow: none; color: var(--ol-notte); }
+.ol-fascia--notte .dettaglio h3 { color: #fff; }
+.ol-fascia--notte .dettaglio p { color: var(--ol-on-dark-muted); }
+.ol-fascia--notte .dettagli--uno { max-width: none; }
