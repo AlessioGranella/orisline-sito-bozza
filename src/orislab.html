@@ -38,7 +38,7 @@
   <section class="ol-fascia ol-fascia--nebbia">
     <div class="ol-fascia__inner">
       <div class="intestazione intestazione--larga">
-        <h2 class="titolo-xl anim-titolo">Il lavoro è uno. I posti dove lo segui sono <em>cinque.</em></h2>
+        <h2 class="titolo-xl anim-titolo">Il lavoro è uno. <em>I posti dove lo segui sono cinque.</em></h2>
       </div>
       <div class="griglia-3">
         <article class="sfida anim-scheda"><span class="tessera"><i data-ic="messaggio"></i></span><h3>Ogni lavoro arriva a pezzi</h3><p>La prescrizione arriva su carta, via email o dal portale dello scanner. Il file STL resta in una cartella del CAD, lontano dalla scheda del lavoro. Prima di mettersi al banco qualcuno deve rimettere insieme i pezzi, e spesso manca proprio il dato che serve.</p></article>
@@ -68,16 +68,19 @@
   <!-- 04 CINQUE AREE -->
   <section class="ol-fascia ol-fascia--nebbia">
     <div class="ol-fascia__inner">
+      <div class="orizz" data-orizz>
       <div class="intestazione">
         <h2 class="titolo-xl anim-titolo">Cinque aree funzionali, <em>un unico archivio.</em></h2>
       </div>
-      <div class="griglia-3">
-        <article class="area area--statica anim-scheda"><span class="area__top"><span class="tessera"><i data-ic="documenti"></i></span><span class="area__n">Area funzionale / 01</span></span><h3>MDR e fascicolo tecnico</h3><p>Conformità, nomine, ricondizionamenti, rimesse a nuovo, rapporti di sicurezza. Tutto in una schermata e sempre aggiornati.</p></article>
-        <article class="area area--statica anim-scheda"><span class="area__top"><span class="tessera"><i data-ic="agenda"></i></span><span class="area__n">Area funzionale / 02</span></span><h3>Lavori e agenda</h3><p>Agenda per tecnico e reparto, scadenze, buono di consegna, scheda colori e scheda impianti.</p></article>
-        <article class="area area--statica anim-scheda"><span class="area__top"><span class="tessera"><i data-ic="materiali"></i></span><span class="area__n">Area funzionale / 03</span></span><h3>Materiali e magazzino</h3><p>Carico e scarico automatici, lotti, ceramiche e resine, scorte e ordini ai fornitori, lettore barcode.</p></article>
-        <article class="area area--statica anim-scheda"><span class="area__top"><span class="tessera"><i data-ic="messaggio"></i></span><span class="area__n">Area funzionale / 04</span></span><h3>Studi e comunicazione</h3><p>MyLab per scambiare prescrizioni, immagini e documenti con gli studi. Collegamento diretto con OrisDent.</p></article>
-        <article class="area area--statica anim-scheda"><span class="area__top"><span class="tessera"><i data-ic="fattura"></i></span><span class="area__n">Area funzionale / 05</span></span><h3>Fatture e amministrazione</h3><p>Fatture elettroniche verso lo SDI con SDILink e ciclo passivo dei fornitori.</p></article>
-        <a class="area area--notte anim-scheda" href="#servizi"><span class="area__top"><span class="tessera"><i data-ic="estendi"></i></span><span class="area__n">Estendi OrisLab / 06</span></span><h3>Servizi Aggiuntivi</h3><p>Esplora i moduli che estendono le funzionalità di OrisLab.</p><span class="link-freccia">Esplora i servizi aggiuntivi <span aria-hidden="true">↗</span></span></a>
+      <ol class="orizz__traccia">
+          <li class="orizz__card"><div class="orizz__visual" aria-hidden="true"><!--@include _ui-mdr.html--></div><div class="orizz__testo"><span class="orizz__n">01</span><span class="orizz__eti">Area funzionale</span><h3>MDR e fascicolo tecnico</h3><p>Conformità, nomine, ricondizionamenti, rimesse a nuovo, rapporti di sicurezza. Tutto in una schermata e sempre aggiornati.</p></div></li>
+          <li class="orizz__card"><div class="orizz__visual" aria-hidden="true"><!--@include _ui-produzione.html--></div><div class="orizz__testo"><span class="orizz__n">02</span><span class="orizz__eti">Area funzionale</span><h3>Lavori e agenda</h3><p>Agenda per tecnico e reparto, scadenze, buono di consegna, scheda colori e scheda impianti.</p></div></li>
+          <li class="orizz__card"><div class="orizz__visual orizz__visual--foto"><img src="assets/img/storia-laboratorio-v7.webp" alt="" loading="lazy" width="1600" height="900"></div><div class="orizz__testo"><span class="orizz__n">03</span><span class="orizz__eti">Area funzionale</span><h3>Materiali e magazzino</h3><p>Carico e scarico automatici, lotti, ceramiche e resine, scorte e ordini ai fornitori, lettore barcode.</p></div></li>
+          <li class="orizz__card"><div class="orizz__visual" aria-hidden="true"><!--@include _ui-mylab.html--></div><div class="orizz__testo"><span class="orizz__n">04</span><span class="orizz__eti">Area funzionale</span><h3>Studi e comunicazione</h3><p>MyLab per scambiare prescrizioni, immagini e documenti con gli studi. Collegamento diretto con OrisDent.</p></div></li>
+          <li class="orizz__card"><div class="orizz__visual orizz__visual--foto"><img src="assets/img/hero-laboratori.webp" alt="" loading="lazy" width="1600" height="900"></div><div class="orizz__testo"><span class="orizz__n">05</span><span class="orizz__eti">Area funzionale</span><h3>Fatture e amministrazione</h3><p>Fatture elettroniche verso lo SDI con SDILink e ciclo passivo dei fornitori.</p></div></li>
+          <li class="orizz__card orizz__card--notte"><div class="orizz__testo"><span class="orizz__n">06</span><span class="orizz__eti">Estendi OrisLab</span><h3>Servizi Aggiuntivi</h3><p>Esplora i moduli che estendono le funzionalità di OrisLab.</p><a class="link-freccia" href="#servizi">Esplora i servizi aggiuntivi <span aria-hidden="true">↗</span></a></div></li>
+        </ol>
+        <div class="orizz__barra" aria-hidden="true"><i></i></div>
       </div>
       <p class="da-validare anim-su">Da validare: testo di «MDR e fascicolo tecnico», segnato nel wireframe.</p>
     </div>
@@ -169,7 +172,7 @@
   <section class="ol-fascia ol-fascia--nebbia" id="servizi">
     <div class="ol-fascia__inner">
       <div class="intestazione">
-        <h2 class="titolo-xl anim-titolo">I servizi aggiuntivi per il tuo <em>laboratorio</em></h2>
+        <h2 class="titolo-xl anim-titolo">I servizi aggiuntivi <em>per il tuo laboratorio</em></h2>
       </div>
       <div class="servizi servizi--tre">
         <a class="servizio anim-scheda" href="mydoc.html"><span class="servizio__eti">Laboratorio odontotecnico <span aria-hidden="true">↗</span></span><span class="servizio__ic"><i data-ic="documenti"></i></span><h3>My.Doc</h3><p>Porta il fascicolo tecnico fuori dall’archivio cartaceo.</p><span class="link-freccia">Scopri di più <span aria-hidden="true">↗</span></span></a>
@@ -232,7 +235,7 @@
   <section class="ol-fascia ol-fascia--notte cta-ricca" id="demo">
     <div class="ol-fascia__inner cta-ricca__inner">
       <div>
-        <h2 class="titolo-xl anim-titolo">Partiamo dalle esigenze del tuo <em>laboratorio.</em></h2>
+        <h2 class="titolo-xl anim-titolo">Partiamo <em>dalle esigenze del tuo laboratorio.</em></h2>
         <p class="ol-lead anim-su">In una demo di 45 minuti ascoltiamo i tuoi bisogni, esploriamo insieme i tuoi flussi di lavoro e valutiamo se OrisLab è adatto a te e in quale configurazione. Un confronto per aiutarti a scegliere, senza pressioni.</p>
       </div>
       <div class="cta-ricca__azioni anim-su"><a class="ol-btn ol-btn--primario ol-btn--su-scuro btn-lg" href="demo.html">Demo gratuita: prenota <i aria-hidden="true">↗</i></a></div>

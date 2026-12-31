@@ -409,6 +409,42 @@
       onEnter: () => { if (!inCorsa) avvia(); }, onLeave: ferma, onLeaveBack: ferma, onEnterBack: () => { if (!inCorsa) avvia(); } });
   });
 
+  /* ------------------------------------- AREE A SCORRIMENTO VERTICALE (OrisDent) */
+  $$('[data-aree]').forEach(box => {
+    const voci = $$('.aree-scroll__voce', box), schermi = $$('.aree-scroll__schermo', box), indice = $$('.aree-scroll__indice li', box);
+    // su mobile ogni voce mostra la sua schermata sotto il testo
+    voci.forEach((v, i) => { const m = $('.aree-scroll__mobile', v); if (m && schermi[i]) m.innerHTML = schermi[i].innerHTML; });
+    const attiva = i => {
+      voci.forEach((v, k) => v.classList.toggle('is-on', k === i));
+      schermi.forEach((s, k) => s.classList.toggle('is-on', k === i));
+      indice.forEach((l, k) => l.classList.toggle('is-on', k === i));
+    };
+    attiva(0);
+    if (RIDOTTO) { voci.forEach(v => v.classList.add('is-on')); return; }
+    voci.forEach((v, i) => ScrollTrigger.create({ trigger: v, start: 'top 55%', end: 'bottom 55%', onToggle: st => st.isActive && attiva(i) }));
+  });
+
+  /* -------------------------------------- CARD A SCORRIMENTO ORIZZONTALE */
+  $$('[data-orizz]').forEach(box => {
+    const tr = $('.orizz__traccia', box), barra = $('.orizz__barra i', box);
+    if (RIDOTTO) return;
+    const mm = g.matchMedia();
+    mm.add('(min-width: 961px)', () => {
+      const dist = () => Math.max(0, tr.scrollWidth - box.clientWidth);
+      const tw = g.to(tr, { x: () => -dist(), ease: 'none',
+        scrollTrigger: { trigger: box, start: () => 'top ' + Math.min(110, Math.max(84, innerHeight - box.offsetHeight - 24)), end: () => '+=' + dist(), pin: box.closest('.ol-fascia'), pinSpacing: true, scrub: .6, invalidateOnRefresh: true,
+          onUpdate: st => barra && g.set(barra, { scaleX: st.progress }) } });
+      return () => { tw.scrollTrigger && tw.scrollTrigger.kill(); tw.kill(); g.set(tr, { clearProps: 'transform' }); };
+    });
+  });
+
+  /* ------------------------------------------- GALLERIA FOTO CHE SCORRE */
+  $$('[data-scorre]').forEach(riga => {
+    if (RIDOTTO) return;
+    g.fromTo(riga, { x: 0 }, { x: () => -Math.max(0, riga.scrollWidth - innerWidth), ease: 'none',
+      scrollTrigger: { trigger: riga, start: 'top bottom', end: 'bottom top', scrub: .8, invalidateOnRefresh: true } });
+  });
+
   /* --------------------------------------------------------------- FAQ */
   $$('[data-faq] details').forEach(d => {
     const s = $('summary', d), r = $('.faq__risposta', d);

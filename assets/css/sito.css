@@ -1715,3 +1715,86 @@ h1 { text-wrap: balance; }
 .numero { align-content: start; }
 .nota-piani { margin: 20px 0 0; font-size: .9375rem; color: var(--ol-ardesia); } .nota-piani a { color: var(--ol-blu-700); }
 .avviso { max-width: none; } .pagina-supporto .chiusa { margin: 32px 0 24px; }
+
+/* ============ REVISIONE MARTINA 31/12 (vocale + mail) ============ */
+/* Fascia di fiducia in Blu OrisLine: deve staccare dalle sezioni prima e dopo */
+.fiducia { background: var(--ol-blu); border: 0; color: var(--ol-bianco); }
+.fiducia__lista li, .fiducia--colonne .fiducia__lista b, .fiducia--colonne .fiducia__lista li:has(> span:only-child) > span { color: var(--ol-bianco); }
+.fiducia--colonne .fiducia__lista b + span { color: var(--ol-bianco); opacity: .88; }
+.fiducia--colonne .fiducia__lista li { border-left-color: rgba(255,255,255,.35); font-weight: 500; }
+.fiducia__lista li::before { background: var(--ol-giallo); }
+.fiducia .numero-validare { background: var(--ol-bianco); padding: 0 6px; border-radius: 6px; }
+/* Sottotitoli delle intestazioni a tutta larghezza (mai a 2/3): una frase per riga */
+.intestazione, .intestazione--due, .intestazione .ol-lead { max-width: none !important; }
+.intestazione :is(h1, h2) { text-wrap: pretty; }
+/* Box «Estendi» blu notte anche su fondo nebbia (la regola .ol-fascia--nebbia .area lo rendeva bianco) */
+.ol-fascia--nebbia .area--notte, .ol-fascia--nebbia .area--notte:hover { background: var(--ol-notte); }
+
+/* --- Aree a scorrimento verticale (OrisDent): testi che scorrono, schermata fissa che cambia --- */
+.aree-scroll { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.aree-scroll__testi { display: grid; }
+.aree-scroll__voce { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 32px 0; opacity: .3; transition: opacity .5s var(--ease); }
+.aree-scroll__voce:first-child { min-height: 48vh; justify-content: flex-start; padding-top: 24px; }
+.aree-scroll__voce.is-on { opacity: 1; }
+.aree-scroll__voce .area__top { display: flex; align-items: center; gap: 14px; }
+.aree-scroll__voce .area__n { font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ol-blu); }
+.aree-scroll__voce h3 { margin: 0; font-size: clamp(1.5rem, 1.2vw + 1rem, 2.125rem); line-height: 1.15; color: var(--ol-notte); }
+.aree-scroll__voce p { margin: 0; font-size: 1.0625rem; color: var(--ol-ardesia); max-width: 46ch; }
+.aree-scroll__voce .link-freccia { margin-top: 6px; }
+.aree-scroll__voce--notte { padding: 36px; border-radius: var(--ol-radius-lg); background: var(--ol-notte); min-height: 0; margin: 12vh 0 20vh; }
+.aree-scroll__voce--notte h3 { color: #fff; } .aree-scroll__voce--notte p { color: var(--ol-on-dark-muted); }
+.aree-scroll__voce--notte .area__n, .aree-scroll__voce--notte .link-freccia { color: var(--ol-giallo); }
+.aree-scroll__voce--notte .tessera { background: rgba(255,255,255,.08); }
+.aree-scroll__voce--notte .ic .ln { stroke: #fff; }
+.aree-scroll__palco { position: sticky; top: calc(var(--h-testata, 88px) + 40px); display: grid; gap: 20px; }
+.aree-scroll__schermi { display: grid; padding: clamp(20px, 2.5vw, 36px); border-radius: var(--ol-radius-lg); background: var(--ol-blu-50); }
+.aree-scroll__schermo { grid-area: 1 / 1; align-self: center; opacity: 0; visibility: hidden; transform: translateY(24px) scale(.98); transition: opacity .6s var(--ease), transform .8s var(--ease), visibility 0s .6s; }
+.aree-scroll__schermo.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .6s var(--ease), transform .8s var(--ease), visibility 0s; }
+.aree-scroll__indice { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
+.aree-scroll__indice li { flex: 1; padding-top: 10px; border-top: 3px solid var(--ol-notte-100); font-size: .8125rem; font-weight: 600; color: var(--ol-notte-300); transition: border-color .4s, color .4s; }
+.aree-scroll__indice li.is-on { border-color: var(--ol-blu); color: var(--ol-notte); }
+.aree-scroll__mobile { display: none; }
+@media (max-width: 960px) {
+  .aree-scroll { grid-template-columns: 1fr; }
+  .aree-scroll__palco { display: none; }
+  .aree-scroll__voce, .aree-scroll__voce:first-child { min-height: 0; opacity: 1; padding: 24px 0; }
+  .aree-scroll__voce--notte { margin: 16px 0 0; padding: 28px; }
+  .aree-scroll__mobile { display: block; margin-top: 12px; padding: 16px; border-radius: var(--ol-radius-lg); background: var(--ol-blu-50); }
+  .aree-scroll__voce--notte .aree-scroll__mobile { display: none; }
+}
+
+/* --- Card a scorrimento orizzontale (Q, Air, OrisLab) --- */
+.ol-fascia:has([data-orizz]) { overflow: clip; }
+.orizz__traccia { list-style: none; margin: 0; padding: 0; display: flex; gap: 24px; width: max-content; will-change: transform; }
+.orizz__card { flex: none; width: clamp(300px, 29vw, 420px); display: flex; flex-direction: column; border-radius: var(--ol-radius-lg); background: var(--ol-bianco); overflow: hidden; box-shadow: 0 1px 0 var(--ol-notte-100); }
+.ol-fascia--bianco .orizz__card { background: var(--ol-nebbia); }
+.orizz__visual { aspect-ratio: 4 / 3; display: grid; align-items: center; padding: 22px; background: var(--ol-blu-50); overflow: hidden; }
+.orizz__visual .ol-notifica { display: none; }
+.orizz__visual--foto { padding: 0; }
+.orizz__visual--foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.orizz__testo { display: flex; flex-direction: column; gap: 8px; padding: 24px 28px 30px; flex: 1; }
+.orizz__n { font-size: .8125rem; font-weight: 600; letter-spacing: .06em; color: var(--ol-blu); }
+.orizz__eti { font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ol-ardesia); margin-top: -4px; }
+.orizz__testo h3 { margin: 0; font-size: 1.25rem; line-height: 1.25; color: var(--ol-notte); }
+.orizz__testo p { margin: 0; color: var(--ol-ardesia); }
+.orizz__testo .da-validare { align-self: flex-start; }
+.orizz__card--notte { background: var(--ol-notte) !important; justify-content: flex-end; }
+.orizz__card--notte .orizz__testo { justify-content: flex-end; padding: 36px; }
+.orizz__card--notte h3 { color: #fff; font-size: 1.75rem; } .orizz__card--notte p { color: var(--ol-on-dark-muted); }
+.orizz__card--notte .orizz__n, .orizz__card--notte .orizz__eti, .orizz__card--notte .link-freccia { color: var(--ol-giallo); }
+.orizz__barra { margin-top: 32px; height: 3px; border-radius: 3px; background: var(--ol-notte-100); overflow: hidden; max-width: 320px; }
+.orizz__barra i { display: block; height: 100%; background: var(--ol-blu); transform-origin: left; transform: scaleX(0); }
+@media (max-width: 960px), (prefers-reduced-motion: reduce) {
+  .orizz__traccia { overflow-x: auto; width: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-right: calc(-1 * var(--ol-gutter)); padding-right: var(--ol-gutter); }
+  .orizz__card { scroll-snap-align: start; width: min(82vw, 380px); }
+  .orizz__barra { display: none; }
+}
+
+/* --- Galleria foto che scorre con lo scroll (OrisDent) --- */
+.galleria-scorre { overflow: clip; padding: 0 0 clamp(64px, 8vw, 112px); background: var(--ol-bianco); }
+.galleria-scorre__riga { display: flex; gap: 20px; width: max-content; padding-left: var(--ol-gutter); will-change: transform; }
+.galleria-scorre__foto { margin: 0; flex: none; height: clamp(220px, 26vw, 380px); aspect-ratio: 4 / 3; border-radius: var(--ol-radius-lg); overflow: hidden; }
+.galleria-scorre__foto:nth-child(even) { aspect-ratio: 3 / 4; }
+.galleria-scorre__foto:nth-child(3n) { aspect-ratio: 16 / 10; }
+.galleria-scorre__foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (prefers-reduced-motion: reduce) { .galleria-scorre__riga { width: auto; overflow-x: auto; } }
